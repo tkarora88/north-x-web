@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Local environment & runtime data
+.env*.local
+.data/
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
