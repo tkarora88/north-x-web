@@ -21,6 +21,30 @@ export const BRAND = {
   },
 };
 
+export function buildWhatsAppLeadUrl(details: {
+  source: string;
+  name: string;
+  phone: string;
+  locality: string;
+  scope: string;
+  size?: string;
+  budget?: string;
+  timeline?: string;
+}): string {
+  const lines = [
+    `Hi North-X Interior Exterior (${details.source}),`,
+    `Name: ${details.name}`,
+    `Mobile: ${details.phone}`,
+    `Locality: ${details.locality}`,
+    `Scope: ${details.scope}`,
+    details.size ? `Property Size: ${details.size}` : "",
+    details.budget ? `Budget / Estimate: ${details.budget}` : "",
+    details.timeline ? `Timeline: ${details.timeline}` : "",
+  ].filter(Boolean);
+
+  return `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
 export interface FlagshipProject {
   id: string;
   title: string;

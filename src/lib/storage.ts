@@ -71,21 +71,71 @@ export async function forwardToGoogleSheets(
   }
 }
 
-export async function saveLead(lead: LeadRecord): Promise<{ syncedToSheets: boolean }> {
+export async function sendWhatsAppAlert(lead: LeadRecord): Promise<boolean> {
+  const message = [
+    `*New North-X Lead (${lead.leadSource})*`,
+    `Name: ${lead.clientName}`,
+    `Phone: ${lead.phoneNumber}`,
+    `Locality: ${lead.projectLocality}`,
+    `Scope: ${lead.inquiryType}`,
+    `Size: ${lead.propertySize}`,
+    `Budget: ${lead.budgetTier}`,
+    `Timeline: ${lead.timelineToStart}`,
+  ].join("\n");
+
+  const callmebotKey = process.env.CALLMEBOT_API_KEY;
+  const targetPhone = process.env.WHATSAPP_NOTIFY_PHONE || "917011392986";
+  let sent = false;
+
+  if (callmebotKey) {
+    try {
+      const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(
+        targetPhone
+      )}&text=${encodeURIComponent(message)}&apikey=${encodeURIComponent(callmebotKey)}`;
+      const res = await fetch(url, { method: "GET" });
+      if (res.ok) sent = true;
+    } catch {
+      // Non-fatal; local/Sheets logging continues
+    }
+  }
+
+  const webhookUrl = process.env.WHATSAPP_WEBHOOK_URL;
+  if (webhookUrl) {
+    try {
+      const res = await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ to: targetPhone, message, lead }),
+      });
+      if (res.ok) sent = true;
+    } catch {
+      // Non-fatal
+    }
+  }
+
+  return sent;
+}
+
+export async function saveLead(
+  lead: LeadRecord
+): Promise<{ syncedToSheets: boolean; whatsappAlertSent: boolean }> {
   await appendJsonArray(INQUIRIES_FILE, lead);
-  const syncedToSheets = await forwardToGoogleSheets("Leads", {
-    Timestamp: lead.timestamp,
-    "Lead Source": lead.leadSource,
-    "Client Name": lead.clientName,
-    "Phone Number": lead.phoneNumber,
-    "Project Locality / Address": lead.projectLocality,
-    "Inquiry Type": lead.inquiryType,
-    "Property Size": lead.propertySize,
-    "Budget Tier": lead.budgetTier,
-    "Timeline to Start": lead.timelineToStart,
-    "Lead Status": lead.leadStatus,
-  });
-  return { syncedToSheets };
+  const [syncedToSheets, whatsappAlertSent] = await Promise.all([
+    forwardToGoogleSheets("Leads", {
+      Timestamp: lead.timestamp,
+      "Lead Source": lead.leadSource,
+      "Client Name": lead.clientName,
+      "Phone Number": lead.phoneNumber,
+      "Project Locality / Address": lead.projectLocality,
+      "Inquiry Type": lead.inquiryType,
+      "Property Size": lead.propertySize,
+      "Budget Tier": lead.budgetTier,
+      "Timeline to Start": lead.timelineToStart,
+      "Lead Status": lead.leadStatus,
+    }),
+    sendWhatsAppAlert(lead),
+  ]);
+  return { syncedToSheets, whatsappAlertSent };
 }
 
 export async function getLeads(): Promise<LeadRecord[]> {

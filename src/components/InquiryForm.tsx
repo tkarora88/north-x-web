@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
+import { buildWhatsAppLeadUrl } from "@/data/northx";
 import { trackEvent } from "@/lib/analyticsClient";
 
 const INQUIRY_TYPES = [
@@ -103,8 +104,26 @@ export default function InquiryForm() {
               <p className="mx-auto mt-2 max-w-md text-sm text-charcoal/75">
                 Thank you, {clientName}. Your {inquiryType} request for{" "}
                 {projectLocality} ({propertySize}, {budgetTier}) has been logged
-                for our North Delhi project director.
+                for our project director.
               </p>
+              <a
+                href={buildWhatsAppLeadUrl({
+                  source: "Site Assessment Form",
+                  name: clientName,
+                  phone: phoneNumber,
+                  locality: projectLocality,
+                  scope: inquiryType,
+                  size: propertySize,
+                  budget: budgetTier,
+                  timeline: timelineToStart,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-2 rounded-sm bg-emerald-600 px-6 py-3 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-emerald-700"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Send Details on WhatsApp Now
+              </a>
             </div>
           ) : step === 1 ? (
             <div className="mt-7 space-y-6">

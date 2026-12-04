@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Bot, MessageCircle, Send, Sparkles, X } from "lucide-react";
-import { BRAND } from "@/data/northx";
+import { BRAND, buildWhatsAppLeadUrl } from "@/data/northx";
 import { trackEvent } from "@/lib/analyticsClient";
 
 interface ChatMessage {
@@ -194,8 +194,23 @@ export default function FloatingConcierge() {
             )}
 
             {leadSaved && (
-              <div className="rounded-sm bg-charcoal p-2.5 text-[11px] text-brass">
-                Saved! Our North Delhi consultant will call you shortly.
+              <div className="space-y-2 rounded-sm bg-charcoal p-2.5 text-[11px] text-brass">
+                <p>Saved! Our consultant will reach out shortly.</p>
+                <a
+                  href={buildWhatsAppLeadUrl({
+                    source: "AI Consultant",
+                    name: leadName,
+                    phone: leadPhone,
+                    locality: leadLocality,
+                    scope: "Design Consultation",
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-emerald-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-emerald-700"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Continue on WhatsApp Now
+                </a>
               </div>
             )}
           </div>

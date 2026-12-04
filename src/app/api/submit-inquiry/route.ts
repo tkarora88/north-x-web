@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { syncedToSheets } = await saveLead({
+    const { syncedToSheets, whatsappAlertSent } = await saveLead({
       timestamp: new Date().toISOString(),
       leadSource,
       clientName,
@@ -56,7 +56,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       syncedToSheets,
-      message: "Inquiry logged. Our North Delhi project lead will reach out shortly.",
+      whatsappAlertSent,
+      message: "Inquiry logged. Our Delhi NCR project lead will reach out shortly.",
     });
   } catch {
     return NextResponse.json(

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Calculator, CheckCircle2, Lock } from "lucide-react";
+import { Calculator, CheckCircle2, Lock, MessageCircle } from "lucide-react";
 import {
+  buildWhatsAppLeadUrl,
   FinishTierKey,
   PROPERTY_AREAS,
   PropertySizeKey,
@@ -194,9 +195,26 @@ export default function CostEstimator() {
                     BOQ Request Logged
                   </div>
                   <p className="mt-1 text-offwhite/80">
-                    Thank you, {clientName}. Our senior North Delhi estimator
-                    will send your itemized BOQ on WhatsApp shortly.
+                    Thank you, {clientName}. Our senior estimator will send
+                    your itemized BOQ on WhatsApp shortly.
                   </p>
+                  <a
+                    href={buildWhatsAppLeadUrl({
+                      source: "Cost Estimator BOQ",
+                      name: clientName,
+                      phone: phoneNumber,
+                      locality,
+                      scope: `${scope} (${tier} Tier)`,
+                      size,
+                      budget: `${formatLakhs(lowEstimate)} – ${formatLakhs(highEstimate)}`,
+                    })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Send BOQ Request on WhatsApp Now
+                  </a>
                 </div>
               ) : !showBoqForm ? (
                 <button
