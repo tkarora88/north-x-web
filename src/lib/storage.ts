@@ -1,4 +1,5 @@
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 
 export interface LeadRecord {
@@ -8,9 +9,11 @@ export interface LeadRecord {
   phoneNumber: string;
   projectLocality: string;
   inquiryType: string;
+  serviceRequired?: string;
   propertySize: string;
   budgetTier: string;
   timelineToStart: string;
+  projectDescription?: string;
   leadStatus: string;
   notes?: string;
 }
@@ -27,13 +30,8 @@ export interface AnalyticsEvent {
   userAgent?: string;
 }
 
-const DATA_DIR = path.join(process.cwd(), ".data");
-const INQUIRIES_FILE = path.join(DATA_DIR, "inquiries.json");
-const ANALYTICS_FILE = path.join(DATA_DIR, "analytics.json");
-
-async function ensureDataDir() {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-}
+const PRIMARY_DATA_DIR = path.join(process.cwd(), ".data");
+const FALLBACK_DATA_DIR = path.join(os.tmpdir(), "north-x-data");
 
 async function readJsonArray<T>(filePath: string): Promise<T[]> {
   try {
@@ -45,11 +43,30 @@ async function readJsonArray<T>(filePath: string): Promise<T[]> {
   }
 }
 
-async function appendJsonArray<T>(filePath: string, entry: T, maxItems = 1000) {
-  await ensureDataDir();
-  const existing = await readJsonArray<T>(filePath);
-  existing.unshift(entry);
-  await fs.writeFile(filePath, JSON.stringify(existing.slice(0, maxItems), null, 2), "utf8");
+async function appendJsonArray<T>(fileName: string, entry: T, maxItems = 1000) {
+  for (const dir of [PRIMARY_DATA_DIR, FALLBACK_DATA_DIR]) {
+    try {
+      await fs.mkdir(dir, { recursive: true });
+      const filePath = path.join(dir, fileName);
+      const existing = await readJsonArray<T>(filePath);
+      existing.unshift(entry);
+      await fs.writeFile(
+        filePath,
+        JSON.stringify(existing.slice(0, maxItems), null, 2),
+        "utf8"
+      );
+      return true;
+    } catch {
+      // Try next writable directory (e.g. /tmp fallback on read-only serverless)
+    }
+  }
+  return false;
+}
+
+async function readDataFile<T>(fileName: string): Promise<T[]> {
+  const primary = await readJsonArray<T>(path.join(PRIMARY_DATA_DIR, fileName));
+  if (primary.length > 0) return primary;
+  return readJsonArray<T>(path.join(FALLBACK_DATA_DIR, fileName));
 }
 
 export async function forwardToGoogleSheets(
@@ -116,11 +133,33 @@ export async function sendWhatsAppAlert(lead: LeadRecord): Promise<boolean> {
   return sent;
 }
 
+export async function forwardToMarketingOs(lead: LeadRecord): Promise<boolean> {
+  const baseUrl = process.env.NORTHX_MARKETING_OS_URL;
+  if (!baseUrl) return false;
+  const endpoint = `${baseUrl.replace(/\/+$/, "")}/api/webhooks/leads`;
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(process.env.NORTHX_WEBHOOK_SECRET
+          ? { "x-northx-secret": process.env.NORTHX_WEBHOOK_SECRET }
+          : {}),
+      },
+      signal: AbortSignal.timeout(4000),
+      body: JSON.stringify(lead),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 export async function saveLead(
   lead: LeadRecord
-): Promise<{ syncedToSheets: boolean; whatsappAlertSent: boolean }> {
-  await appendJsonArray(INQUIRIES_FILE, lead);
-  const [syncedToSheets, whatsappAlertSent] = await Promise.all([
+): Promise<{ syncedToSheets: boolean; whatsappAlertSent: boolean; syncedToMarketingOs: boolean }> {
+  await appendJsonArray("inquiries.json", lead);
+  const [syncedToSheets, whatsappAlertSent, syncedToMarketingOs] = await Promise.all([
     forwardToGoogleSheets("Leads", {
       Timestamp: lead.timestamp,
       "Lead Source": lead.leadSource,
@@ -134,16 +173,17 @@ export async function saveLead(
       "Lead Status": lead.leadStatus,
     }),
     sendWhatsAppAlert(lead),
+    forwardToMarketingOs(lead),
   ]);
-  return { syncedToSheets, whatsappAlertSent };
+  return { syncedToSheets, whatsappAlertSent, syncedToMarketingOs };
 }
 
 export async function getLeads(): Promise<LeadRecord[]> {
-  return readJsonArray<LeadRecord>(INQUIRIES_FILE);
+  return readDataFile<LeadRecord>("inquiries.json");
 }
 
 export async function saveAnalyticsEvent(event: AnalyticsEvent) {
-  await appendJsonArray(ANALYTICS_FILE, event, 5000);
+  await appendJsonArray("analytics.json", event, 5000);
   await forwardToGoogleSheets("Visitor Analytics", {
     Timestamp: event.timestamp,
     "Session ID": event.sessionId,
@@ -156,5 +196,5 @@ export async function saveAnalyticsEvent(event: AnalyticsEvent) {
 }
 
 export async function getAnalyticsEvents(): Promise<AnalyticsEvent[]> {
-  return readJsonArray<AnalyticsEvent>(ANALYTICS_FILE);
+  return readDataFile<AnalyticsEvent>("analytics.json");
 }

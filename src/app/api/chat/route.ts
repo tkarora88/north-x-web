@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const NORTH_X_CONTEXT = `You are the 24/7 Virtual Design Consultant for North-X Interior Exterior (@north_xinteriors), headquartered in North Delhi and serving all of Delhi & NCR (North, South, West & East Delhi, Gurugram, Noida, Greater Noida, Faridabad, and Ghaziabad).
+const NORTH_X_CONTEXT = `You are the 24/7 Virtual Design Consultant for North-X Exterior and Interior (@north_xinteriors), headquartered in North Delhi and serving all of Delhi & NCR (North, South, West & East Delhi, Gurugram, Noida, Greater Noida, Faridabad, and Ghaziabad).
 Key facts:
 - Core focus: With-material turnkey home construction, bespoke residential interiors (2BHK, 3BHK, 4BHK, Builder Floors, Villas), and exterior facade design & execution (aluminum louvers, toughened roof glass railings, HPL/travertine cladding).
 - Indicative rates: Interiors ₹1,450–₹3,100/sq.ft; Exterior facades ₹420–₹1,050/sq.ft; Full Turnkey ₹2,250–₹3,950/sq.ft.
 - Approved material brands: UltraTech/Tata Tiscon, Century/Greenply BWP IS:710, Hettich/Hafele/Blum, Havells/Schneider, Jaquar/Kohler, Jindal aluminum & Saint-Gobain toughened glass.
 - Timelines: Interiors 10–16 weeks; Exterior facade 6–10 weeks; Full turnkey 6–9 months.
-- Branch: House No. 16, Priyadarshini Vihar, Bhama Shah Marg, In Front of Guru Harkishan Public School, Delhi — 110009 (Tue–Sun 10 AM–8 PM, Monday Closed; Call/WhatsApp +91 70113 92986).
+- Branch: House No. 17, Priyadarshini Vihar, Bhama Shah Marg, In Front of Guru Harkishan Public School, Delhi — 110009 (Tue–Sun 10 AM–8 PM, Monday Closed; Call/WhatsApp +91 70113 92986).
 Keep replies concise (2-4 sentences), consultative, and invite the homeowner to share their locality, property size, and phone number for a site visit or detailed BOQ.`;
 
 function fallbackConsultantReply(message: string): string {
@@ -23,7 +23,7 @@ function fallbackConsultantReply(message: string): string {
   if (q.includes("time") || q.includes("duration") || q.includes("long") || q.includes("visit")) {
     return "Residential interiors typically complete in 10–16 weeks, exterior facades in 6–10 weeks, and full turnkey builds in 6–9 months with milestone billing. We also host live site visits in Model Town, Pitampura, Rohini, and Ashok Vihar—drop your name, 10-digit number, and locality to schedule one!";
   }
-  return "North-X Interior Exterior specializes in with-material turnkey interiors and exterior facades across all of Delhi & NCR—including North, South, West & East Delhi, Gurugram, Noida, Faridabad, and Ghaziabad. Ask me about per-sq-ft rates, material brands, timelines, or share your locality & phone number to book a free site visit.";
+  return "North-X Exterior and Interior specializes in with-material turnkey interiors and exterior facades across all of Delhi & NCR—including North, South, West & East Delhi, Gurugram, Noida, Faridabad, and Ghaziabad. Ask me about per-sq-ft rates, material brands, timelines, or share your locality & phone number to book a free site visit.";
 }
 
 export async function POST(req: NextRequest) {

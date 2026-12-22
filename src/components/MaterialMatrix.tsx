@@ -31,16 +31,16 @@ export default function MaterialMatrix() {
             </p>
           </div>
 
-          <div className="inline-flex rounded-sm border border-charcoal/15 bg-white p-1">
+          <div className="inline-flex rounded-full border border-charcoal/15 bg-white/75 p-1.5 backdrop-blur-md">
             {TIERS.map((tier) => (
               <button
                 key={tier.key}
                 type="button"
                 onClick={() => setHighlightTier(tier.key)}
-                className={`rounded-sm px-3.5 py-2 text-xs font-semibold transition ${
+                className={`glass-btn-light rounded-full px-4 py-1.5 text-xs font-semibold ${
                   highlightTier === tier.key
-                    ? "bg-charcoal text-brass"
-                    : "text-charcoal/70 hover:text-charcoal"
+                    ? "border border-brass/50 bg-charcoal/90 text-brass"
+                    : "border border-transparent bg-white/60 text-charcoal/75 hover:border-charcoal/15 hover:text-charcoal"
                 }`}
               >
                 {tier.key}
@@ -49,7 +49,7 @@ export default function MaterialMatrix() {
           </div>
         </div>
 
-        <div className="mt-8 overflow-x-auto rounded-sm border border-charcoal/15 bg-white shadow-sm">
+        <div className="mt-8 overflow-x-auto rounded-xl border border-charcoal/15 bg-white shadow-sm">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead>
               <tr className="border-b border-charcoal/10 bg-charcoal text-offwhite">
@@ -75,8 +75,8 @@ export default function MaterialMatrix() {
               {MATERIAL_MATRIX.map((row) => (
                 <tr key={row.category} className="hover:bg-offwhite/60">
                   <td className="px-5 py-4 font-semibold text-charcoal">
-                    <span className="inline-flex items-center gap-2">
-                      <Shield className="h-3.5 w-3.5 text-brass-dark" />
+                    <span className="inline-flex items-start gap-2">
+                      <Shield className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brass-dark" />
                       {row.category}
                     </span>
                   </td>
@@ -105,6 +105,16 @@ export default function MaterialMatrix() {
               ))}
             </tbody>
           </table>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-charcoal/70">
+          <span>Swipe horizontally on smaller screens to compare all 3 finish tiers.</span>
+          <a
+            href="#estimator"
+            className="glass-btn-light inline-flex items-center gap-1.5 rounded-full border border-charcoal/20 bg-white/80 px-4 py-2 font-semibold text-charcoal hover:border-brass"
+          >
+            Calculate {highlightTier} Tier Cost
+          </a>
         </div>
       </div>
     </section>

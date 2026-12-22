@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Bot, MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { Compass, MessageCircle, MessageSquare, Send, X } from "lucide-react";
 import { BRAND, buildWhatsAppLeadUrl } from "@/data/northx";
-import { trackEvent } from "@/lib/analyticsClient";
+import { trackConversionClick, trackEvent } from "@/lib/analyticsClient";
 
 interface ChatMessage {
   role: "assistant" | "user";
@@ -22,7 +22,7 @@ export default function FloatingConcierge() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
-      text: "Namaste! I'm the North-X Design Consultant. Ask me about with-material interior/exterior rates, Century/Hettich specs, or book a North Delhi site visit.",
+      text: "Namaste. I'm the North-X Design Consultant — ask about with-material interior/exterior rates, Century/Hettich specs, or book a site visit.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -32,6 +32,8 @@ export default function FloatingConcierge() {
   const [leadPhone, setLeadPhone] = useState("");
   const [leadLocality, setLeadLocality] = useState("");
   const [leadSaved, setLeadSaved] = useState(false);
+  const [leadError, setLeadError] = useState("");
+  const [leadBusy, setLeadBusy] = useState(false);
 
   const whatsappUrl = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
     BRAND.whatsappMessage
@@ -79,33 +81,49 @@ export default function FloatingConcierge() {
 
   async function saveChatLead(e: React.FormEvent) {
     e.preventDefault();
-    const res = await fetch("/api/submit-inquiry", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        leadSource: "Chatbot",
-        clientName: leadName,
-        phoneNumber: leadPhone,
-        projectLocality: leadLocality,
-        inquiryType: "AI Consultant Chat Inquiry",
-        propertySize: "3BHK / Builder Floor",
-        budgetTier: "₹20–40L",
-        timelineToStart: "Consultation Requested",
-      }),
-    });
-    if (res.ok) {
-      setLeadSaved(true);
-      trackEvent("lead_submitted", { locality: leadLocality });
+    setLeadError("");
+    const digits = leadPhone.replace(/\D/g, "").slice(-10);
+    if (digits.length < 10) {
+      setLeadError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+    setLeadBusy(true);
+    try {
+      const res = await fetch("/api/submit-inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          leadSource: "Chatbot",
+          clientName: leadName.trim(),
+          phoneNumber: digits,
+          projectLocality: leadLocality.trim(),
+          inquiryType: "AI Consultant Chat Inquiry",
+          propertySize: "3BHK / Builder Floor",
+          budgetTier: "₹12–25 lakh",
+          timelineToStart: "Consultation Requested",
+        }),
+      });
+      if (res.ok) {
+        setLeadSaved(true);
+        trackEvent("lead_submitted", { locality: leadLocality.trim() });
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setLeadError(data.error || "Could not submit. Please check your details.");
+      }
+    } catch {
+      setLeadError("Network error. Please tap WhatsApp below.");
+    } finally {
+      setLeadBusy(false);
     }
   }
 
   return (
-    <div className="fixed bottom-16 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-[68px] right-3 z-50 flex flex-col items-end gap-2 sm:bottom-5 sm:right-5">
       {open && (
-        <div className="w-[330px] overflow-hidden rounded-sm border border-charcoal/20 bg-white shadow-2xl sm:w-[365px]">
+        <div className="flex max-h-[calc(100dvh-160px)] w-[330px] flex-col overflow-hidden rounded-xl border border-charcoal/20 bg-white shadow-2xl sm:w-[365px]">
           <div className="flex items-center justify-between bg-charcoal px-4 py-3 text-offwhite">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-brass" />
+              <Compass className="h-4 w-4 text-brass" />
               <div>
                 <p className="text-xs font-semibold tracking-wide">
                   North-X Virtual Consultant
@@ -170,32 +188,36 @@ export default function FloatingConcierge() {
                 />
                 <input
                   type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel"
                   required
                   placeholder="10-digit Mobile"
                   value={leadPhone}
                   onChange={(e) => setLeadPhone(e.target.value)}
-                  className="w-full rounded-sm border border-charcoal/20 px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-charcoal/20 px-2.5 py-1.5 text-xs"
                 />
                 <input
                   type="text"
                   required
-                  placeholder="Locality (e.g., Model Town)"
+                  placeholder="Locality (e.g., Model Town, Gurgaon)"
                   value={leadLocality}
                   onChange={(e) => setLeadLocality(e.target.value)}
-                  className="w-full rounded-sm border border-charcoal/20 px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-charcoal/20 px-2.5 py-1.5 text-xs"
                 />
+                {leadError ? <p className="text-[11px] font-medium text-red-600">{leadError}</p> : null}
                 <button
                   type="submit"
-                  className="w-full rounded-sm bg-brass py-1.5 text-[11px] font-semibold text-charcoal uppercase"
+                  disabled={leadBusy}
+                  className="glass-btn w-full rounded-full border border-[#F2D59B]/60 bg-brass/90 py-1.5 text-[11px] font-semibold text-charcoal uppercase disabled:opacity-60"
                 >
-                  Send to Project Team
+                  {leadBusy ? "Sending..." : "Send to Project Team"}
                 </button>
               </form>
             )}
 
             {leadSaved && (
-              <div className="space-y-2 rounded-sm bg-charcoal p-2.5 text-[11px] text-brass">
-                <p>Saved! Our consultant will reach out shortly.</p>
+              <div className="space-y-2 rounded-lg bg-charcoal p-2.5 text-[11px] text-brass">
+                <p>Saved. Our consultant will reach out shortly.</p>
                 <a
                   href={buildWhatsAppLeadUrl({
                     source: "AI Consultant",
@@ -206,7 +228,8 @@ export default function FloatingConcierge() {
                   })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-emerald-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-emerald-700"
+                  onClick={() => trackConversionClick("whatsapp")}
+                  className="glass-btn inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-emerald-400/45 bg-emerald-600/85 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-emerald-600"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   Continue on WhatsApp Now
@@ -233,7 +256,7 @@ export default function FloatingConcierge() {
               type="submit"
               disabled={busy}
               aria-label="Send message"
-              className="rounded-sm bg-charcoal p-2 text-brass hover:bg-brass hover:text-charcoal"
+              className="rounded-full bg-charcoal p-2 text-brass hover:bg-brass hover:text-charcoal"
             >
               <Send className="h-3.5 w-3.5" />
             </button>
@@ -245,21 +268,22 @@ export default function FloatingConcierge() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="flex h-11 items-center gap-2 rounded-full border border-emerald-700/20 bg-emerald-600 px-4 text-xs font-semibold text-white shadow-lg transition hover:bg-emerald-700"
+        aria-label="Get quote on WhatsApp"
+        onClick={() => trackConversionClick("whatsapp")}
+        className="glass-btn hidden h-10 items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-600/80 px-4 text-xs font-semibold text-white hover:bg-emerald-600 sm:flex"
       >
         <MessageCircle className="h-4 w-4" />
-        <span className="hidden sm:inline">WhatsApp</span>
+        <span>WhatsApp Quote</span>
       </a>
 
       <button
         type="button"
         onClick={toggleChat}
-        aria-label="Open AI Design Consultant"
-        className="flex h-12 items-center gap-2 rounded-full border border-brass/40 bg-charcoal px-4 text-xs font-semibold text-brass shadow-xl transition hover:bg-brass hover:text-charcoal"
+        aria-label="Open Live Estimate Assistant"
+        className="glass-btn flex h-10 items-center gap-2 rounded-full border border-brass/50 bg-charcoal/80 px-4 text-xs font-semibold text-brass hover:bg-brass/95 hover:text-charcoal"
       >
-        <Bot className="h-4 w-4" />
-        <span>AI Consultant</span>
+        <MessageSquare className="h-4 w-4" />
+        <span>Estimate Help</span>
       </button>
     </div>
   );

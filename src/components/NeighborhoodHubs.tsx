@@ -1,9 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarCheck2, MapPin, PlayCircle, Quote } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, CalendarCheck2, MapPin, MoveHorizontal, PlayCircle, Quote } from "lucide-react";
 import { BRAND, DELHI_NCR_ZONES, NORTH_DELHI_HUBS } from "@/data/northx";
 import { trackEvent } from "@/lib/analyticsClient";
+
+const HUB_LOCATION_SLUGS: Record<string, string> = {
+  "Model Town": "model-town",
+  "Pitampura": "pitampura",
+  "Rohini": "rohini",
+  "Ashok Vihar": "ashok-vihar",
+  "Shalimar Bagh": "shalimar-bagh",
+  "Civil Lines": "civil-lines",
+};
 
 export default function NeighborhoodHubs() {
   const [selectedHub, setSelectedHub] = useState(NORTH_DELHI_HUBS[0]);
@@ -23,15 +34,15 @@ export default function NeighborhoodHubs() {
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] text-brass-dark uppercase">
-              Delhi NCR Service Footprint &amp; Flagship Sites
+              North &amp; West Delhi Footprint · 11 Active Sites Across 6 Hubs
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-charcoal sm:text-4xl">
-              Explore Completed &amp; Ongoing Projects Across Delhi NCR
+              Explore Completed &amp; Ongoing Projects by Locality
             </h2>
           </div>
           <a
             href="#inquiry-form"
-            className="inline-flex items-center gap-2 rounded-sm bg-charcoal px-5 py-3 text-xs font-semibold tracking-wider text-offwhite uppercase transition hover:bg-brass hover:text-charcoal"
+            className="glass-btn inline-flex items-center gap-2 rounded-full border border-brass/40 bg-charcoal/90 px-5 py-3 text-xs font-semibold tracking-wider text-offwhite uppercase hover:bg-brass/95 hover:text-charcoal"
           >
             <CalendarCheck2 className="h-4 w-4 text-brass" />
             Book a Live Site Visit
@@ -45,10 +56,10 @@ export default function NeighborhoodHubs() {
               key={hub.name}
               type="button"
               onClick={() => handleSelectHub(hub)}
-              className={`inline-flex items-center gap-2 rounded-sm border px-4 py-2.5 text-xs font-semibold transition ${
+              className={`glass-btn-light inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold ${
                 selectedHub.name === hub.name
-                  ? "border-charcoal bg-charcoal text-brass"
-                  : "border-charcoal/15 bg-white text-charcoal/80 hover:border-brass"
+                  ? "border-brass/50 bg-charcoal/95 text-brass"
+                  : "border-charcoal/15 bg-white/80 text-charcoal/80 hover:border-brass"
               }`}
             >
               <MapPin className="h-3.5 w-3.5" />
@@ -59,11 +70,11 @@ export default function NeighborhoodHubs() {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           {/* Selected Locality Card + Testimonial + Walkthrough */}
-          <div className="flex flex-col justify-between rounded-sm border border-charcoal/10 bg-white p-7 shadow-sm lg:col-span-6">
+          <div className="flex flex-col justify-between rounded-xl border border-charcoal/10 bg-white p-7 shadow-sm lg:col-span-6">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded-sm bg-brass/15 px-2.5 py-1 text-[11px] font-semibold text-brass-dark uppercase">
-                  {selectedHub.status}
+                  {selectedHub.status} in {selectedHub.name}
                 </span>
                 <span className="text-xs text-charcoal/65">
                   {selectedHub.completedProjects} Handovers in {selectedHub.name}
@@ -99,26 +110,34 @@ export default function NeighborhoodHubs() {
                 className="inline-flex items-center gap-2 text-xs font-semibold text-charcoal hover:text-brass-dark"
               >
                 <PlayCircle className="h-4 w-4 text-brass-dark" />
-                Watch @north_xinteriors: {selectedHub.walkthroughTitle}
+                Watch {BRAND.youtubeHandle}: {selectedHub.walkthroughTitle}
               </a>
-              <a
-                href="#inquiry-form"
-                className="text-xs font-semibold tracking-wider text-brass-dark uppercase underline-offset-4 hover:underline"
-              >
-                Visit {selectedHub.name} Site →
-              </a>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  href={`/locations/${HUB_LOCATION_SLUGS[selectedHub.name] ?? "north-delhi"}`}
+                  className="text-xs font-semibold text-charcoal underline-offset-4 hover:text-brass-dark hover:underline"
+                >
+                  {selectedHub.name} Services →
+                </Link>
+                <a
+                  href="#inquiry-form"
+                  className="text-xs font-semibold tracking-wider text-brass-dark uppercase underline-offset-4 hover:underline"
+                >
+                  Visit {selectedHub.name} Site →
+                </a>
+              </div>
             </div>
           </div>
 
           {/* Interactive Before / After Facade Renovation Slider */}
-          <div className="rounded-sm border border-charcoal/10 bg-white p-6 shadow-sm lg:col-span-6">
+          <div className="rounded-xl border border-charcoal/10 bg-white p-6 shadow-sm lg:col-span-6">
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <p className="text-[11px] font-semibold tracking-widest text-brass-dark uppercase">
                   Before / After Facade Transformation
                 </p>
                 <h3 className="font-serif text-xl font-semibold text-charcoal">
-                  North Delhi Builder Floor Elevation Upgrade
+                  Hudson Lane Architectural Night Elevation
                 </h3>
               </div>
               <span className="text-xs font-medium text-charcoal/60">
@@ -126,21 +145,24 @@ export default function NeighborhoodHubs() {
               </span>
             </div>
 
-            <div className="relative h-72 w-full overflow-hidden rounded-sm sm:h-80 select-none">
-              <img
-                src="/images/project-pitampura-facade.jpg"
-                alt="After North-X exterior aluminum louver and glass facade execution"
-                className="absolute inset-0 h-full w-full object-cover"
+            <div className="relative h-72 w-full overflow-hidden rounded-xl sm:h-80 select-none">
+              <Image
+                src="/images/gallery/after-elevation-2.jpg"
+                alt="After North-X architectural LED-lit night facade execution"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
               />
               <div
-                className="absolute inset-0 overflow-hidden"
-                style={{ width: `${sliderPos}%` }}
+                className="absolute inset-0"
+                style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
               >
-                <img
-                  src="/images/project-before-renovation.jpg"
-                  alt="Before renovation unplastered North Delhi facade"
-                  className="h-full w-full max-w-none object-cover"
-                  style={{ width: "100%", minWidth: "100%" }}
+                <Image
+                  src="/images/gallery/before-elevation-2.jpg"
+                  alt="Before renovation bare facade with scaffolding in Hudson Lane"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
                 />
               </div>
 
@@ -148,15 +170,15 @@ export default function NeighborhoodHubs() {
                 className="pointer-events-none absolute bottom-0 top-0 w-0.5 bg-brass shadow"
                 style={{ left: `${sliderPos}%` }}
               >
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-brass bg-charcoal px-2 py-1 text-[10px] font-semibold text-brass">
-                  ↔
+                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-brass bg-charcoal p-1.5 text-brass">
+                  <MoveHorizontal className="h-3.5 w-3.5" />
                 </div>
               </div>
 
-              <span className="absolute left-3 top-3 rounded-sm bg-charcoal/80 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-offwhite uppercase">
+              <span className="absolute left-3 top-3 rounded-lg bg-charcoal/85 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-offwhite uppercase backdrop-blur-sm">
                 Before
               </span>
-              <span className="absolute right-3 top-3 rounded-sm bg-brass px-2.5 py-1 text-[10px] font-semibold tracking-wider text-charcoal uppercase">
+              <span className="absolute right-3 top-3 rounded-lg bg-brass/95 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-charcoal uppercase backdrop-blur-sm">
                 After North-X
               </span>
             </div>
@@ -173,19 +195,23 @@ export default function NeighborhoodHubs() {
           </div>
         </div>
 
-        {/* Full Delhi & NCR Coverage Strip */}
-        <div className="mt-8 rounded-sm border border-charcoal/10 bg-white p-6 shadow-sm">
+        {/* North & West Delhi Coverage Strip */}
+        <div className="mt-8 rounded-xl border border-charcoal/10 bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-charcoal/10 pb-3.5">
             <h3 className="font-serif text-xl font-semibold text-charcoal">
-              Serving All of Delhi &amp; NCR
+              Dedicated Locality Pages &amp; Execution Zones
             </h3>
-            <span className="rounded-sm bg-charcoal px-2.5 py-1 text-[10px] font-semibold tracking-widest text-brass uppercase">
-              End-to-End Turnkey Execution
-            </span>
+            <Link
+              href="/locations/north-delhi"
+              className="glass-btn inline-flex items-center gap-1.5 rounded-full border border-brass/35 bg-charcoal/90 px-3.5 py-1.5 text-[11px] font-semibold text-brass hover:bg-brass/95 hover:text-charcoal"
+            >
+              View North Delhi Hub
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
             {DELHI_NCR_ZONES.map((item) => (
-              <div key={item.zone} className="rounded-sm bg-offwhite p-4">
+              <div key={item.zone} className="rounded-lg bg-offwhite p-4">
                 <p className="text-xs font-semibold tracking-wider text-brass-dark uppercase">
                   {item.zone}
                 </p>

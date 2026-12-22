@@ -9,6 +9,7 @@ import MaterialMatrix from "@/components/MaterialMatrix";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import Navbar from "@/components/Navbar";
 import NeighborhoodHubs from "@/components/NeighborhoodHubs";
+import ProjectsPortfolio from "@/components/ProjectsPortfolio";
 import ServicesGrid from "@/components/ServicesGrid";
 
 export default function HomePage() {
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Navbar />
       <HeroCarousel />
       <CompanyProfile />
+      <ProjectsPortfolio />
       <ServicesGrid />
       <CostEstimator />
       <MaterialMatrix />

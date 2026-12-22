@@ -1,5 +1,12 @@
+import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { CORE_SERVICES } from "@/data/northx";
+
+const SERVICE_LINKS: Record<string, string> = {
+  turnkey: "/services/builder-floor-interior-package",
+  exterior: "/services/hpl-sheet-installation",
+  interiors: "/services/modular-kitchen-wardrobe",
+};
 
 export default function ServicesGrid() {
   return (
@@ -27,7 +34,7 @@ export default function ServicesGrid() {
           {CORE_SERVICES.map((service) => (
             <article
               key={service.id}
-              className="flex flex-col justify-between rounded-sm border border-charcoal/10 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:border-brass"
+              className="card-3d-tilt flex flex-col justify-between rounded-xl border border-charcoal/10 bg-white p-7 shadow-sm hover:border-brass"
             >
               <div>
                 <span className="inline-block rounded-sm bg-charcoal px-2.5 py-1 text-[10px] font-semibold tracking-widest text-brass uppercase">
@@ -53,13 +60,21 @@ export default function ServicesGrid() {
                 </ul>
               </div>
 
-              <a
-                href="#estimator"
-                className="mt-7 inline-flex items-center justify-between border-t border-charcoal/10 pt-4 text-xs font-semibold tracking-wider text-charcoal uppercase hover:text-brass-dark"
-              >
-                Calculate Ballpark Cost
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              <div className="mt-7 flex items-center justify-between border-t border-charcoal/10 pt-4 text-xs font-semibold tracking-wider uppercase">
+                <Link
+                  href={SERVICE_LINKS[service.id] ?? "/#estimator"}
+                  className="inline-flex items-center gap-1 text-charcoal hover:text-brass-dark"
+                >
+                  Explore Details
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <a
+                  href="#estimator"
+                  className="text-brass-dark hover:underline"
+                >
+                  Estimate Cost
+                </a>
+              </div>
             </article>
           ))}
         </div>

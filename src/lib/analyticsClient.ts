@@ -11,6 +11,36 @@ export function getOrCreateSessionId(): string {
   return id;
 }
 
+type GtagWindow = Window & {
+  gtag?: (
+    command: "event" | "config" | "js",
+    target: string,
+    params?: Record<string, unknown>
+  ) => void;
+};
+
+export function trackConversionClick(channel: "call" | "whatsapp" | "quote") {
+  if (typeof window === "undefined") return;
+  try {
+    (window as GtagWindow).gtag?.("event", `cta_${channel}_click`, {
+      page_path: window.location.pathname,
+      transport_type: "beacon",
+    });
+    fetch("/api/analytics/track", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        sessionId: getOrCreateSessionId(),
+        eventType: "pageview",
+        path: `${window.location.pathname}#cta_${channel}`,
+      }),
+    }).catch(() => {});
+  } catch {
+    // Silent failure for background analytics
+  }
+}
+
 export async function trackEvent(
   eventType:
     | "pageview"
@@ -22,6 +52,10 @@ export async function trackEvent(
 ) {
   if (typeof window === "undefined") return;
   try {
+    (window as GtagWindow).gtag?.("event", eventType, {
+      page_path: window.location.pathname,
+      ...(extra?.locality ? { locality: extra.locality } : {}),
+    });
     const params = new URLSearchParams(window.location.search);
     await fetch("/api/analytics/track", {
       method: "POST",

@@ -1,73 +1,78 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { Menu, Phone, X } from "lucide-react";
 import { BRAND } from "@/data/northx";
 
 const NAV_LINKS = [
-  { label: "Profile", href: "#company-profile" },
-  { label: "Services", href: "#services" },
-  { label: "Cost Estimator", href: "#estimator" },
-  { label: "Materials", href: "#materials" },
-  { label: "North Delhi Sites", href: "#localities" },
+  { label: "Profile", href: "/#company-profile" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Services", href: "/#services" },
+  { label: "Cost Estimator", href: "/#estimator" },
+  { label: "Guides", href: "/guides" },
+  { label: "North Delhi Sites", href: "/#localities" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-charcoal/10 bg-offwhite/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <a href="#" className="group flex items-center gap-3.5">
-          <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-sm border border-charcoal/15 bg-white p-0.5 shadow-sm transition group-hover:border-brass">
-            <img
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/15 bg-charcoal/70 bg-gradient-to-b from-white/[0.06] via-transparent to-black/20 shadow-[0_4px_24px_rgba(0,0,0,0.28)] backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" className="group flex shrink-0 items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/25 bg-white/95 p-0.5 shadow-sm transition group-hover:border-brass">
+            <Image
               src="/images/logo.png"
-              alt="North-X Interior Exterior Logo"
+              alt="North-X Exterior and Interior Logo"
+              width={40}
+              height={40}
+              priority
               className="h-full w-full object-contain"
             />
           </div>
-          <div className="border-l border-brass/50 pl-3.5">
-            <p className="font-serif text-2xl font-bold tracking-[0.15em] text-charcoal uppercase leading-none">
-              NORTH<span className="text-brass-dark">-X</span>
+          <div className="border-l border-brass/50 pl-3">
+            <p className="whitespace-nowrap font-serif text-xl font-bold tracking-[0.14em] text-offwhite uppercase leading-none sm:text-2xl">
+              NORTH<span className="text-brass">-X</span>
             </p>
-            <p className="mt-1 text-[10px] font-semibold tracking-[0.24em] text-charcoal/70 uppercase">
+            <p className="mt-1 whitespace-nowrap text-[10px] font-semibold tracking-[0.18em] text-offwhite/75 uppercase">
               Interior · Exterior · Turnkey
             </p>
           </div>
-        </a>
+        </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-5 xl:gap-6 lg:flex">
           {NAV_LINKS.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
-              className="text-xs font-medium tracking-wider text-charcoal/80 uppercase transition-colors hover:text-brass-dark"
+              className="whitespace-nowrap text-xs font-medium tracking-wider text-offwhite/85 uppercase transition-colors hover:text-brass"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 sm:flex">
-          <a
-            href={BRAND.phoneHref}
-            className="inline-flex items-center gap-2 rounded-sm border border-charcoal/20 px-3.5 py-2 text-xs font-medium text-charcoal transition hover:border-charcoal"
+        <div className="hidden shrink-0 items-center gap-2.5 sm:flex">
+          <Link
+            href="/contact"
+            className="glass-btn whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wider text-offwhite uppercase hover:border-brass hover:bg-white/20 hover:text-brass"
           >
-            <Phone className="h-3.5 w-3.5 text-brass-dark" />
-            {BRAND.phoneDisplay}
-          </a>
-          <a
-            href="#inquiry-form"
-            className="rounded-sm bg-charcoal px-4 py-2 text-xs font-semibold tracking-wider text-offwhite uppercase transition hover:bg-brass hover:text-charcoal"
+            Contact Us
+          </Link>
+          <Link
+            href="/#inquiry-form"
+            className="glass-btn whitespace-nowrap rounded-full border border-[#F2D59B]/60 bg-brass/90 px-5 py-2 text-xs font-semibold tracking-wider text-charcoal uppercase hover:bg-offwhite/95"
           >
             Get Quote
-          </a>
+          </Link>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-sm p-2 text-charcoal lg:hidden"
+          className="rounded-full p-2 text-offwhite lg:hidden"
           aria-label="Toggle navigation"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -75,25 +80,33 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-charcoal/10 bg-offwhite px-4 py-4 lg:hidden">
+        <div className="border-t border-white/15 bg-black/85 px-4 py-4 backdrop-blur-xl lg:hidden">
           <div className="flex flex-col gap-3">
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="text-sm font-medium text-charcoal/85"
+                className="text-sm font-medium text-offwhite/90 hover:text-brass"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <a
-              href="#inquiry-form"
+              href={BRAND.phoneHref}
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-sm bg-charcoal px-4 py-2.5 text-center text-xs font-semibold tracking-wider text-offwhite uppercase"
+              className="glass-btn mt-2 inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-center text-xs font-semibold tracking-wider text-offwhite uppercase"
+            >
+              <Phone className="h-3.5 w-3.5 text-brass" />
+              Call {BRAND.phoneDisplay}
+            </a>
+            <Link
+              href="/#inquiry-form"
+              onClick={() => setOpen(false)}
+              className="glass-btn rounded-full border border-[#F2D59B]/60 bg-brass/90 px-4 py-2.5 text-center text-xs font-semibold tracking-wider text-charcoal uppercase"
             >
               Get With-Material Estimate
-            </a>
+            </Link>
           </div>
         </div>
       )}

@@ -12,7 +12,7 @@ const config: Config = {
         charcoal: "#1C1C1E",
         offwhite: "#F8F7F4",
         brass: "#C5A059",
-        "brass-dark": "#A8843F",
+        "brass-dark": "#8C6B29",
         "stone-soft": "#EAE7E0",
       },
       fontFamily: {

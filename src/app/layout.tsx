@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Plus_Jakarta_Sans, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { BRAND } from "@/data/northx";
+import { SITE_URL } from "@/lib/seo";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -16,31 +18,58 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://northxinteriors.in";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title:
-    "Best Interior & Exterior Designer in North Delhi | North-X Interior Exterior",
+  metadataBase: new URL(SITE_URL),
+  title: "Interior & Front Elevation Designer North Delhi | North-X",
   icons: {
     icon: "/images/logo.png",
   },
   description:
-    "North-X Interior Exterior delivers luxury minimalist with-material turnkey interiors, exterior facade elevations, and residential construction across North Delhi and all of Delhi NCR (South/West/East Delhi, Gurugram, Noida, Faridabad & Ghaziabad).",
+    "Best interior designer & front elevation contractor in Delhi, North Delhi & Model Town. Turnkey interiors, HPL/ACP sheets & WPC louvers.",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Best Interior Designer in North Delhi",
-    "Best Exterior Designer in North Delhi",
-    "Best Interior Designer in Delhi NCR",
-    "With Material Turnkey Construction Delhi NCR",
-    "Interior Designer Model Town Pitampura Rohini",
-    "Exterior Facade Designer Delhi Gurugram Noida",
+    "Best Interior Designer in Delhi",
+    "Best Interior Designer in Model Town",
+    "Best Front Elevation Contractor in North Delhi",
+    "Best Front Elevation Contractor in Delhi",
+    "Best Front Elevation Contractor in Model Town",
+    "Aluminium Louvers in Front Elevation",
+    "ACP Sheet Installation",
+    "ACP Sheet Contractor",
+    "HPL Sheet Installation",
+    "PVC Panel Installation Service",
+    "Charcoal Panel Installation Service",
+    "Builder Floor Front Elevation Design North Delhi",
+    "WPC Exterior Louvers Installation in Delhi",
+    "UV Marble Sheet Installation in Delhi",
+    "Glass Railing Contractor Delhi",
   ],
   openGraph: {
-    title: "Best Interior & Exterior Designer in North Delhi | North-X",
+    title: "Interior & Front Elevation Designer North Delhi | North-X",
     description:
-      "Design-to-handover with-material turnkey residential interiors and architectural exterior facades in North Delhi.",
+      "Best interior designer & front elevation contractor in Delhi, North Delhi & Model Town — turnkey interiors & HPL/ACP facades by North-X.",
+    url: SITE_URL,
+    siteName: "North-X Exterior and Interior",
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: "/images/gbp-villa-hpl-facade.jpg",
+        width: 1200,
+        height: 630,
+        alt: "North-X Exterior and Interior Turnkey Project in Model Town, North Delhi",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Interior & Front Elevation Designer North Delhi | North-X",
+    description:
+      "Best interior designer & front elevation contractor in Delhi, North Delhi & Model Town — turnkey interiors & HPL/ACP/WPC elevations by North-X.",
+    images: ["/images/gbp-villa-hpl-facade.jpg"],
   },
 };
 
@@ -53,14 +82,17 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": ["HomeAndConstructionBusiness", "InteriorDesigner"],
     name: BRAND.name,
-    url: siteUrl,
+    url: SITE_URL,
+    foundingDate: String(BRAND.foundingYear),
+    logo: `${SITE_URL}/images/logo.png`,
+    image: `${SITE_URL}/images/gbp-villa-hpl-facade.jpg`,
     telephone: "+91-70113-92986",
     email: BRAND.email,
     priceRange: "₹₹₹",
     address: {
       "@type": "PostalAddress",
       streetAddress:
-        "House No. 16, Priyadarshini Vihar, Bhama Shah Marg, In Front of Guru Harkishan Public School",
+        "House No. 17, Priyadarshini Vihar, Bhama Shah Marg, In Front of Guru Harkishan Public School",
       addressLocality: "Delhi",
       addressRegion: "DL",
       postalCode: "110009",
@@ -93,8 +125,8 @@ export default function RootLayout({
       reviewCount: BRAND.googleReviewCount,
     },
     areaServed: [
-      "Delhi NCR",
       "North Delhi",
+      "West Delhi",
       "Priyadarshini Vihar, Delhi",
       "Model Town, Delhi",
       "Pitampura, Delhi",
@@ -102,16 +134,41 @@ export default function RootLayout({
       "Ashok Vihar, Delhi",
       "Shalimar Bagh, Delhi",
       "Civil Lines, Delhi",
-      "South Delhi",
-      "West Delhi",
-      "East Delhi",
-      "Gurugram, Haryana",
-      "Noida, Uttar Pradesh",
-      "Faridabad, Haryana",
-      "Ghaziabad, Uttar Pradesh",
+      "Punjabi Bagh, Delhi",
+      "Paschim Vihar, Delhi",
+      "Gurgaon, Delhi NCR",
+      "Delhi NCR",
     ],
-    sameAs: [BRAND.youtubeUrl, BRAND.googleMapsUrl],
+    sameAs: [
+      BRAND.instagramUrl,
+      BRAND.youtubeUrl,
+      BRAND.googleMapsUrl,
+      BRAND.houzzUrl,
+      BRAND.indiamartUrl,
+    ],
   };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: BRAND.name,
+    url: SITE_URL,
+  };
+
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Tarun Kumar",
+    jobTitle: "Founder & Principal Designer",
+    worksFor: {
+      "@type": "Organization",
+      name: BRAND.name,
+      url: SITE_URL,
+    },
+    sameAs: [BRAND.houzzUrl],
+  };
+
+  const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
 
   return (
     <html lang="en" className={`${plusJakarta.variable} ${cormorant.variable}`}>
@@ -120,6 +177,28 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        {gaId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics-ga4" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaId}', { page_path: window.location.pathname });`}
+            </Script>
+          </>
+        ) : null}
         {children}
       </body>
     </html>

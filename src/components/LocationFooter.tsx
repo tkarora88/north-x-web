@@ -1,17 +1,22 @@
-import { Clock, ExternalLink, Mail, MapPin, Phone, Star, Youtube } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone, Star, Youtube } from "lucide-react";
+import FooterMapEmbed from "@/components/FooterMapEmbed";
 import { BRAND } from "@/data/northx";
 
 export default function LocationFooter() {
   return (
-    <footer className="bg-charcoal pb-24 pt-16 text-offwhite sm:pb-16">
+    <footer id="contact" className="scroll-mt-20 bg-charcoal pb-28 pt-16 text-offwhite sm:pb-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3.5">
-              <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-sm bg-offwhite p-0.5">
-                <img
+              <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-lg bg-offwhite p-0.5">
+                <Image
                   src="/images/logo.png"
-                  alt="North-X Interior Exterior Logo"
+                  alt="North-X Exterior and Interior Logo"
+                  width={56}
+                  height={56}
                   className="h-full w-full object-contain"
                 />
               </div>
@@ -70,25 +75,30 @@ export default function LocationFooter() {
                   rel="noopener noreferrer"
                   className="hover:text-brass"
                 >
-                  {BRAND.handle} Walkthroughs
+                  {BRAND.youtubeHandle} Walkthroughs
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
+                <MessageCircle className="h-4 w-4 shrink-0 text-emerald-400" />
+                <a
+                  href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
+                    BRAND.whatsappMessage
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-brass"
+                >
+                  WhatsApp Direct Quote
                 </a>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-sm border border-offwhite/15 bg-black/20">
-              <iframe
-                title="North-X Interior Exterior Office Map"
-                src={`https://www.google.com/maps?q=${BRAND.geo.latitude},${BRAND.geo.longitude}&z=17&output=embed`}
-                className="h-72 w-full border-0 sm:h-80"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="text-offwhite/60">
-                Pin: Bhama Shah Marg, near Nanak Piao Gurudwara, Priyadarshini Vihar
+            <FooterMapEmbed />
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="text-offwhite/65">
+                Landmark: Bhama Shah Marg · In Front of Guru Harkishan Public School, near Nanak Piao Gurudwara
               </span>
               <a
                 href={BRAND.googleMapsUrl}
@@ -103,13 +113,74 @@ export default function LocationFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-offwhite/10 pt-6 text-xs text-offwhite/55 sm:flex-row">
+        <div className="mt-12 grid gap-8 border-t border-offwhite/10 pt-8 text-xs text-offwhite/75 sm:grid-cols-3">
+          <div>
+            <p className="mb-3 font-semibold tracking-wider text-brass uppercase">
+              Services
+            </p>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
+              <li><Link href="/#services" className="hover:text-brass">All Services</Link></li>
+              <li><Link href="/services/builder-floor-interior-package" className="hover:text-brass">Builder Floor Package</Link></li>
+              <li><Link href="/services/modular-kitchen-wardrobe" className="hover:text-brass">Modular Kitchens</Link></li>
+              <li><Link href="/services/acp-sheet-installation" className="hover:text-brass">ACP Cladding</Link></li>
+              <li><Link href="/services/hpl-sheet-installation" className="hover:text-brass">HPL Sheet Cladding</Link></li>
+              <li><Link href="/services/wpc-exterior-louvers" className="hover:text-brass">WPC Louvers</Link></li>
+              <li><Link href="/services/aluminium-charcoal-louvers" className="hover:text-brass">Aluminium Louvers</Link></li>
+              <li><Link href="/services/false-ceiling-solutions" className="hover:text-brass">False Ceilings &amp; PVC</Link></li>
+              <li><Link href="/services/spc-wooden-flooring" className="hover:text-brass">SPC &amp; Flooring</Link></li>
+              <li><Link href="/services/interior-renovation" className="hover:text-brass">Interior Renovation</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="mb-3 font-semibold tracking-wider text-brass uppercase">
+              Delhi NCR Hubs
+            </p>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
+              <li><Link href="/locations/north-delhi" className="hover:text-brass">North Delhi</Link></li>
+              <li><Link href="/locations/model-town" className="hover:text-brass">Model Town</Link></li>
+              <li><Link href="/locations/pitampura" className="hover:text-brass">Pitampura</Link></li>
+              <li><Link href="/locations/rohini" className="hover:text-brass">Rohini</Link></li>
+              <li><Link href="/locations/ashok-vihar" className="hover:text-brass">Ashok Vihar</Link></li>
+              <li><Link href="/locations/shalimar-bagh" className="hover:text-brass">Shalimar Bagh</Link></li>
+              <li><Link href="/locations/civil-lines" className="hover:text-brass">Civil Lines</Link></li>
+              <li><Link href="/locations/west-delhi" className="hover:text-brass">West Delhi</Link></li>
+              <li><Link href="/locations/punjabi-bagh" className="hover:text-brass">Punjabi Bagh</Link></li>
+              <li><Link href="/locations/paschim-vihar" className="hover:text-brass">Paschim Vihar</Link></li>
+              <li><Link href="/locations/gurgaon" className="hover:text-brass">Gurgaon (NCR)</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="mb-3 font-semibold tracking-wider text-brass uppercase">
+              Guides &amp; Studio
+            </p>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
+              <li><Link href="/#projects" className="hover:text-brass">Our Projects</Link></li>
+              <li><Link href="/#estimator" className="hover:text-brass">Cost Estimator</Link></li>
+              <li><Link href="/#materials" className="hover:text-brass">Materials Matrix</Link></li>
+              <li><Link href="/guides/3bhk-interior-design-cost-delhi-2026" className="hover:text-brass">3BHK Cost Guide</Link></li>
+              <li><Link href="/guides/best-exterior-facade-materials-delhi-weather" className="hover:text-brass">ACP vs HPL Guide</Link></li>
+              <li><Link href="/guides/hdhmr-vs-plywood" className="hover:text-brass">HDHMR vs Plywood</Link></li>
+              <li><Link href="/guides" className="hover:text-brass">All Cost Guides</Link></li>
+              <li><Link href="/contact" className="hover:text-brass">Contact Us</Link></li>
+              <li><Link href="/privacy" className="hover:text-brass">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="hover:text-brass">Terms</Link></li>
+              <li><a href="/sitemap.xml" className="hover:text-brass">Sitemap</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-offwhite/10 pt-5 text-xs text-offwhite/55 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {BRAND.name}. Best Interior &amp;
-            Exterior Designer in North Delhi &amp; Delhi NCR.
+            © {new Date().getFullYear()} {BRAND.name}. Interior &amp; Exterior
+            Design Studio, North Delhi.
           </p>
           <p>
-            North, South, West &amp; East Delhi · Gurugram · Noida · Faridabad · Ghaziabad
+            Call:{" "}
+            <a href={BRAND.phoneHref} className="text-brass hover:underline">
+              {BRAND.phoneDisplay}
+            </a>
           </p>
         </div>
       </div>
