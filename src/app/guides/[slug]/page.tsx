@@ -64,7 +64,9 @@ export default async function GuideDetailPage({
     "@type": "Article",
     headline: guide.title,
     description: guide.metaDescription,
+    image: `${SITE_URL}/images/gbp-villa-hpl-facade.jpg`,
     datePublished: guide.publishedDate,
+    dateModified: guide.publishedDate,
     mainEntityOfPage: `${SITE_URL}/guides/${guide.slug}`,
     author: {
       "@type": "Person",

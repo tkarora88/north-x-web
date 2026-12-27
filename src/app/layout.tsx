@@ -146,6 +146,15 @@ export default function RootLayout({
       BRAND.houzzUrl,
       BRAND.indiamartUrl,
     ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "North-X Interior, Exterior & Turnkey Services",
+      itemListElement: [
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Turnkey Home Interiors (With Material)" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Exterior Front Elevation Design & Cladding (ACP, HPL, WPC & Aluminium Louvers)" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Full With-Material Residential Construction & Renovation" } },
+      ],
+    },
   };
 
   const websiteJsonLd = {
@@ -153,6 +162,12 @@ export default function RootLayout({
     "@type": "WebSite",
     name: BRAND.name,
     url: SITE_URL,
+    inLanguage: "en-IN",
+    publisher: {
+      "@type": "Organization",
+      name: BRAND.name,
+      url: SITE_URL,
+    },
   };
 
   const personJsonLd = {

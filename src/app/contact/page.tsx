@@ -12,9 +12,31 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Contact Us | North-X Exterior and Interior",
   description:
-    "Contact North-X Exterior and Interior in Priyadarshini Vihar, North Delhi. Call +91 70113 92986, message on WhatsApp, or book your free turnkey site assessment.",
+    "Contact North-X in Priyadarshini Vihar, North Delhi. Call +91 70113 92986, message on WhatsApp, or book your free turnkey site assessment.",
   alternates: {
     canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact Us | North-X Exterior and Interior",
+    description:
+      "Contact North-X in Priyadarshini Vihar, North Delhi. Call +91 70113 92986, message on WhatsApp, or book your free turnkey site assessment.",
+    url: "/contact",
+    type: "website",
+    images: [
+      {
+        url: "/images/gbp-villa-hpl-facade.jpg",
+        width: 1200,
+        height: 630,
+        alt: "North-X Exterior and Interior Studio in Priyadarshini Vihar, Delhi",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us | North-X Exterior and Interior",
+    description:
+      "Contact North-X in Priyadarshini Vihar, North Delhi. Call +91 70113 92986 or book a free turnkey site assessment.",
+    images: ["/images/gbp-villa-hpl-facade.jpg"],
   },
 };
 
