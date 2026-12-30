@@ -20,7 +20,7 @@ function BeforeAfterCard({ item }: { item: BeforeAfterPair }) {
           <span className="rounded-lg border border-brass/35 bg-brass/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-brass-dark uppercase">
             {item.category} Before → After
           </span>
-          <span className="text-[11px] font-medium text-charcoal/55">Drag slider</span>
+          <span className="text-[11px] font-medium text-charcoal/75">Drag slider</span>
         </div>
 
         <div className="relative h-72 w-full overflow-hidden rounded-xl bg-charcoal/5 select-none">

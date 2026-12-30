@@ -137,17 +137,21 @@ export default function HeroCarousel() {
 
                 <div className="mt-4 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <div className="flex gap-1.5">
+                    <div className="flex items-center gap-0.5">
                       {FLAGSHIP_PROJECTS.map((project, i) => (
                         <button
                           key={project.id}
                           type="button"
                           onClick={() => setIndex(i)}
                           aria-label={`View ${project.title}`}
-                          className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
-                            i === index ? "w-7 bg-brass" : "w-2 bg-white/35"
-                          }`}
-                        />
+                          className="flex h-6 min-w-6 items-center justify-center rounded-full px-1"
+                        >
+                          <span
+                            className={`block h-1.5 rounded-full transition-[width,background-color] duration-200 ${
+                              i === index ? "w-7 bg-brass" : "w-2 bg-white/45"
+                            }`}
+                          />
+                        </button>
                       ))}
                     </div>
                     <Link

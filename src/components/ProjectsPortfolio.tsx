@@ -105,6 +105,7 @@ export default function ProjectsPortfolio() {
                   className="inline-flex items-center gap-1.5 text-charcoal transition-colors hover:text-brass-dark"
                 >
                   View Case Study
+                  <span className="sr-only">: {project.title}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link

@@ -327,7 +327,7 @@ export default function InquiryForm() {
               {error && <p className="text-xs font-medium text-red-600">{error}</p>}
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <p className="text-xs text-charcoal/60">
+                <p className="text-xs text-charcoal/75">
                   Zero spam — engineer callback within 2 working hours ·{" "}
                   <a href="/privacy" className="underline hover:text-brass-dark">
                     Privacy Policy

@@ -140,7 +140,7 @@ export default function NeighborhoodHubs() {
                   Hudson Lane Architectural Night Elevation
                 </h3>
               </div>
-              <span className="text-xs font-medium text-charcoal/60">
+              <span className="text-xs font-medium text-charcoal/75">
                 Drag slider
               </span>
             </div>
