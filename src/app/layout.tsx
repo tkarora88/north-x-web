@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Plus_Jakarta_Sans, Cormorant_Garamond } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { BRAND } from "@/data/northx";
 import { SITE_URL } from "@/lib/seo";
@@ -215,6 +216,7 @@ gtag('config', '${gaId}', { page_path: window.location.pathname });`}
           </>
         ) : null}
         {children}
+        <Analytics />
       </body>
     </html>
   );
