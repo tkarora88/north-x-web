@@ -30,6 +30,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: {
+    google: "8vdYjfXjIQElxbENBeppFa2J7XOf7FXEahOB3AiKZoo",
+  },
   keywords: [
     "Best Interior Designer in North Delhi",
     "Best Interior Designer in Delhi",
