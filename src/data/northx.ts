@@ -239,11 +239,20 @@ export const CORE_SERVICES = [
   },
 ];
 
-export type PropertySizeKey = "2BHK" | "3BHK" | "4BHK" | "Builder Floor" | "Villa";
+export type PropertySizeKey =
+  | "Starter / Room"
+  | "Kitchen / Facade"
+  | "2BHK"
+  | "3BHK"
+  | "4BHK"
+  | "Builder Floor"
+  | "Villa";
 export type FinishTierKey = "Essential" | "Premium" | "Luxury";
 export type ScopeKey = "Interior" | "Exterior" | "Full Turnkey";
 
 export const PROPERTY_AREAS: Record<PropertySizeKey, { label: string; sqFt: number }> = {
+  "Starter / Room": { label: "Starter / 1 Room (~150 sq.ft.)", sqFt: 150 },
+  "Kitchen / Facade": { label: "Kitchen / Small Facade (~300 sq.ft.)", sqFt: 300 },
   "2BHK": { label: "2 BHK (~1,150 sq.ft.)", sqFt: 1150 },
   "3BHK": { label: "3 BHK (~1,650 sq.ft.)", sqFt: 1650 },
   "4BHK": { label: "4 BHK (~2,300 sq.ft.)", sqFt: 2300 },

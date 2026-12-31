@@ -23,8 +23,9 @@ const SERVICE_OPTIONS = [
   "Exterior Elevation & Cladding",
   "Material Supply / BOQ / Turnkey",
 ];
-const PROPERTY_SIZES = ["2BHK", "3BHK", "4BHK", "Builder Floor", "Villa"];
+const PROPERTY_SIZES = ["Starter / Room", "2BHK", "3BHK", "4BHK", "Builder Floor", "Villa"];
 const BUDGET_TIERS = [
+  "₹2–5 lakh",
   "₹5–12 lakh",
   "₹12–25 lakh",
   "₹25–45 lakh",
@@ -38,8 +39,8 @@ export default function InquiryForm() {
 
   const [inquiryType, setInquiryType] = useState(INQUIRY_TYPES[2]);
   const [serviceRequired, setServiceRequired] = useState(SERVICE_OPTIONS[0]);
-  const [propertySize, setPropertySize] = useState(PROPERTY_SIZES[1]);
-  const [budgetTier, setBudgetTier] = useState(BUDGET_TIERS[1]);
+  const [propertySize, setPropertySize] = useState(PROPERTY_SIZES[0]);
+  const [budgetTier, setBudgetTier] = useState(BUDGET_TIERS[0]);
   const [timelineToStart, setTimelineToStart] = useState(TIMELINES[1]);
 
   const [clientName, setClientName] = useState("");

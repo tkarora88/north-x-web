@@ -35,12 +35,12 @@ export const SERVICE_SEO_PAGES: ServiceSeoPage[] = [
     slug: "acp-sheet-installation",
     category: "Exterior",
     name: "ACP Sheet Installation",
-    h1: "ACP Sheet Installation & Front Elevation Contractor in Delhi",
-    metaTitle: "ACP Sheet Installation & Contractor Delhi | North-X",
+    h1: "Front Elevation & ACP Sheet Contractor in Model Town, Pitampura & Delhi",
+    metaTitle: "Front Elevation & ACP Contractor Model Town, Pitampura | North-X",
     metaDescription:
-      "Trusted ACP sheet contractor in Delhi for 4mm PVDF exterior cladding, aluminium sub-framing, and CNC-grooved front elevations. Call +91 70113 92986.",
+      "Top front elevation & 4mm PVDF ACP sheet contractor in Model Town, Pitampura & North Delhi. Ventilated sub-frames & glass railings. Call +91 70113 92986.",
     intro:
-      "North-X Exterior and Interior is a trusted ACP sheet contractor executing precision ACP sheet installation and front elevation cladding for builder floors and residences across North Delhi, Model Town, and Delhi NCR since 2008.",
+      "North-X Exterior and Interior is a leading front elevation and ACP sheet contractor executing 4mm PVDF ACP cladding, aluminium sub-framing, and CNC-grooved facades across Model Town, Pitampura, North Delhi, and Delhi NCR since 2008.",
     materialsAndSpecs: [
       "3mm & 4mm exterior-grade PVDF coated ACP sheets (Aludecor / Viva / Eurobond)",
       "Galvanized MS or Jindal aluminium box-section sub-framing with anti-rust primer",
@@ -66,12 +66,12 @@ export const SERVICE_SEO_PAGES: ServiceSeoPage[] = [
     slug: "hpl-sheet-installation",
     category: "Exterior",
     name: "HPL Sheet Installation",
-    h1: "HPL Sheet Installation & Front Elevation Contractor in Delhi",
-    metaTitle: "HPL Sheet Installation in North Delhi | North-X",
+    h1: "Front Elevation & HPL Sheet Cladding in Model Town, Pitampura & North Delhi",
+    metaTitle: "Front Elevation HPL Cladding Model Town, Pitampura | North-X",
     metaDescription:
-      "Exterior HPL sheet installation with Fundermax & Merino panels on ventilated aluminium sub-frames across Model Town, Pitampura, Rohini & Delhi NCR.",
+      "Modern front elevation HPL sheet installation (Fundermax & Merino) on ventilated aluminium sub-frames in Model Town, Pitampura, Rohini & Delhi NCR.",
     intro:
-      "Looking for HPL sheet installation for a modern front elevation? North-X Exterior and Interior supplies and installs UV- and weather-resistant HPL sheets with ventilated aluminium sub-framing across Model Town, North Delhi & Delhi NCR.",
+      "Looking for HPL sheet installation for a modern front elevation? North-X Exterior and Interior specializes in UV- and weather-resistant HPL cladding with ventilated aluminium sub-framing across Model Town, Pitampura, North Delhi & Delhi NCR.",
     materialsAndSpecs: [
       "6mm–8mm exterior compact HPL panels (Fundermax / Greenlam Clads / Merino)",
       "Ventilated facade sub-framing using extruded aluminium T/L profiles",
@@ -155,12 +155,12 @@ export const SERVICE_SEO_PAGES: ServiceSeoPage[] = [
     slug: "modular-kitchen-wardrobe",
     category: "Interior",
     name: "Modular Kitchen & Wardrobe Work",
-    h1: "Modular Kitchen & Custom Wardrobe Contractor in Delhi NCR",
-    metaTitle: "Modular Kitchen & Wardrobe Work Delhi | North-X",
+    h1: "Modular Kitchen & Wardrobe Contractor in Model Town, Pitampura & North Delhi",
+    metaTitle: "Modular Kitchen & Wardrobe Model Town, Pitampura | North-X",
     metaDescription:
-      "Custom BWP IS:710 plywood & Action Tesa HDHMR modular kitchens and wardrobes with Hettich, Hafele & Blum soft-close hardware across Delhi NCR.",
+      "Custom BWP IS:710 & HDHMR modular kitchens and wardrobes in Model Town, Pitampura & North Delhi starting from ₹2L. Hettich/Hafele hardware.",
     intro:
-      "North-X designs and builds long-lasting modular kitchens and floor-to-ceiling wardrobes engineered for Indian cooking conditions using BWP IS:710 plywood, HDHMR, and branded soft-close hardware.",
+      "North-X designs and builds long-lasting modular kitchens and floor-to-ceiling wardrobes in Model Town, Pitampura, and North Delhi — engineered for Indian cooking with BWP IS:710 plywood, HDHMR, and branded soft-close hardware (starter upgrades from ₹2L).",
     materialsAndSpecs: [
       "Boiling Waterproof (BWP IS:710) plywood & Action Tesa HDHMR carcasses",
       "Acrylic, PU lacquer, fluted glass, and matte laminate shutter finishes",
@@ -236,12 +236,12 @@ export const SERVICE_SEO_PAGES: ServiceSeoPage[] = [
     slug: "interior-renovation",
     category: "Interior",
     name: "Interior Renovation & Wall Panels",
-    h1: "Home Interior Renovation, UV Marble, PVC & Charcoal Panel Service",
-    metaTitle: "UV Marble, PVC & Interior Renovation Delhi | North-X",
+    h1: "Full Home Interior, Renovation & Wall Panels in Model Town & Pitampura",
+    metaTitle: "Home Interior & Renovation Model Town, Pitampura | North-X",
     metaDescription:
-      "Home interior renovation, UV marble sheets, PVC panels, and fluted charcoal feature walls executed with fixed BOQs across North Delhi & Delhi NCR.",
+      "Full interior, UV marble, PVC & charcoal panels in Model Town, Pitampura & North Delhi starting from ₹2L–₹5L. Fixed written quote. Call +91 70113 92986.",
     intro:
-      "From full builder-floor remodeling to focused room makeovers using UV marble sheet installation in Delhi, PVC panel installation service, and charcoal panel installation service, North-X transforms spaces cleanly.",
+      "From ₹2L–₹5L room makeovers (UV marble sheets, PVC & fluted charcoal wall panels) to full home interior renovations in Model Town, Pitampura, and North Delhi, North-X delivers clean work with written rates.",
     materialsAndSpecs: [
       "High-gloss UV marble sheets for feature walls, lobbies & bathrooms",
       "Fluted WPC wall panels, decorative panels & self-adhesive 3D panels",
@@ -263,12 +263,12 @@ export const SERVICE_SEO_PAGES: ServiceSeoPage[] = [
     slug: "builder-floor-interior-package",
     category: "Turnkey",
     name: "Builder Floor Interior Package",
-    h1: "Builder Floor Interior & Front Elevation Design in North Delhi",
-    metaTitle: "Builder Floor Interiors & Elevation Delhi | North-X",
+    h1: "Front Elevation & Full Builder Floor Interior in Model Town & Pitampura",
+    metaTitle: "Front Elevation & Builder Floor Model Town, Pitampura | North-X",
     metaDescription:
-      "With-material builder floor interiors (₹1,450-₹3,100/sq.ft.) and HPL/ACP front elevations with glass railings in Model Town, Pitampura & Rohini.",
+      "Builder floor front elevation design (HPL, ACP, WPC louvers) & full interiors in Model Town, Pitampura & Rohini. Call +91 70113 92986.",
     intro:
-      "Designed for 200–500 sq.yd. North and West Delhi plots, our builder floor front elevation design, glass railing & facade cladding contractor Delhi execution, and with-material turnkey interiors guarantee single-contract quality.",
+      "Built for 200–500 sq.yd. Model Town, Pitampura, and North Delhi plots, North-X leads with weather-proof builder floor front elevation design (HPL, ACP, aluminium & WPC louvers, glass railings) paired with complete with-material interiors.",
     materialsAndSpecs: [
       "Century / Greenply BWP IS:710 plywood & Action Tesa HDHMR cabinetry",
       "Hettich / Hafele soft-close hardware, Merino laminates & fluted veneer",
