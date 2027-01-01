@@ -20,6 +20,25 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/locations/gurugram",
+        destination: "/locations/gurgaon",
+        permanent: true,
+      },
+      {
+        source: "/location/:slug",
+        destination: "/locations/:slug",
+        permanent: true,
+      },
+      {
+        source: "/service/:slug",
+        destination: "/services/:slug",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

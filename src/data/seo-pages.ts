@@ -696,18 +696,18 @@ export const LOCATION_SEO_PAGES: LocationSeoPage[] = [
   },
   {
     slug: "gurgaon",
-    localityName: "Gurgaon (Gurugram)",
+    localityName: "Gurugram (Gurgaon)",
     regionLabel: "Delhi NCR",
-    h1: "Front Elevation & Turnkey Interior Contractor in Gurgaon",
-    metaTitle: "ACP, HPL & WPC Louver Contractor Gurgaon | North-X",
+    h1: "Front Elevation & Turnkey Interior Contractor in Gurugram (Gurgaon)",
+    metaTitle: "ACP, HPL & WPC Louver Contractor Gurugram | North-X",
     metaDescription:
-      "With-material ACP cladding, exterior WPC louvers, Fundermax HPL facades, and turnkey builder floor interiors across Greenwood City & DLF Gurgaon.",
+      "With-material ACP cladding, exterior WPC louvers, Fundermax HPL facades & turnkey interiors across Greenwood City & DLF Gurugram (Gurgaon).",
     intro:
-      "Expanding from our North Delhi studio, North-X delivers precision exterior facade cladding (WPC louvers, ACP sheets, HPL panels) and turnkey renovations across Greenwood City, DLF Phases, and Sushant Lok in Gurgaon.",
+      "Expanding from our North Delhi studio, North-X delivers precision exterior facade cladding (WPC louvers, ACP sheets, HPL panels) and turnkey renovations across Greenwood City, DLF Phases, and Sushant Lok in Gurugram (Gurgaon).",
     popularServices: [
       "WPC louver & ACP sheet front elevation work in Greenwood City & DLF",
       "Fundermax timber HPL cladding & toughened glass balcony railings",
-      "Full turnkey interiors & modular wardrobes for Gurgaon builder floors",
+      "Full turnkey interiors & modular wardrobes for Gurugram (Gurgaon) builder floors",
     ],
     nearbyClusters: ["Greenwood City", "DLF Phase I–IV", "Sushant Lok", "Golf Course Road"],
     localContext: {

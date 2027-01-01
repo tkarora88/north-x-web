@@ -140,7 +140,7 @@ export default function RootLayout({
       "Civil Lines, Delhi",
       "Punjabi Bagh, Delhi",
       "Paschim Vihar, Delhi",
-      "Gurgaon, Delhi NCR",
+      "Gurugram (Gurgaon), Delhi NCR",
       "Noida, Delhi NCR",
       "Delhi NCR",
     ],
