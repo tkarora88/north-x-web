@@ -37,7 +37,7 @@ export default function Navbar() {
               NORTH<span className="text-brass">-X</span>
             </p>
             <p className="mt-1 whitespace-nowrap text-[10px] font-semibold tracking-[0.18em] text-offwhite/75 uppercase">
-              Interior · Exterior · Turnkey
+              Exterior · Turnkey · Interior
             </p>
           </div>
         </Link>

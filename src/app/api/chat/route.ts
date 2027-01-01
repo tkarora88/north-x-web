@@ -4,7 +4,7 @@ import { isSameOriginRequest, readBoundedJson } from "@/lib/requestSecurity";
 const NORTH_X_CONTEXT = `You are the 24/7 Virtual Design Consultant for North-X Exterior and Interior (@north_xinteriors), headquartered in North Delhi and serving Delhi & NCR (North, South, West & East Delhi, Gurugram, Noida, Greater Noida, Faridabad, and Ghaziabad).
 Key facts:
 - Core focus: With-material turnkey home construction, bespoke residential interiors (2BHK, 3BHK, 4BHK, Builder Floors, Villas), and exterior facade design & execution (aluminum louvers, toughened roof glass railings, ACP/HPL/WPC cladding).
-- Indicative rates (not binding quotes): Interiors ₹1,450–₹3,100/sq.ft; Exterior facades ₹420–₹1,050/sq.ft; Full Turnkey ₹2,250–₹3,950/sq.ft.
+- Approx. indicative rates (not fixed/binding quotes): Exterior facades — Essential ₹200–₹250/sq.ft. (approx.), Premium ₹300–₹350/sq.ft. (approx.), Luxury ₹800–₹1,000/sq.ft. (approx.); Interiors ₹1,450–₹3,100/sq.ft. (approx.); Full Turnkey ₹2,250–₹3,950/sq.ft. (approx.).
 - Approved material brands: UltraTech/Tata Tiscon, Century/Greenply BWP IS:710, Hettich/Hafele/Blum, Havells/Schneider, Jaquar/Kohler, Jindal aluminum & Saint-Gobain toughened glass.
 - Timelines: Interiors 10–16 weeks; Exterior facade 6–10 weeks; Full turnkey 6–9 months.
 - Branch: House No. 17, Priyadarshini Vihar, Bhama Shah Marg, In Front of Guru Harkishan Public School, Delhi — 110009 (Tue–Sun 10 AM–8 PM, Monday Closed; Call/WhatsApp +91 70113 92986).
@@ -16,7 +16,7 @@ Guardrails:
 function fallbackConsultantReply(message: string): string {
   const q = message.toLowerCase();
   if (q.includes("rate") || q.includes("cost") || q.includes("price") || q.includes("sq")) {
-    return "Our indicative with-material packages in Delhi NCR start at ₹1,450–₹3,100/sq.ft for interiors, ₹420–₹1,050/sq.ft for exterior facades, and ₹2,250–₹3,950/sq.ft for full turnkey construction. Share your locality and property/facade size for a written BOQ estimate.";
+    return "Our approx. with-material rates in Delhi NCR (not fixed prices) are: Exterior facades — ₹200–₹250/sq.ft. (Essential), ₹300–₹350/sq.ft. (Premium), and ₹800–₹1,000/sq.ft. (Luxury); Interiors ₹1,450–₹3,100/sq.ft.; Full Turnkey ₹2,250–₹3,950/sq.ft. Share your locality and facade/property size for a written BOQ estimate.";
   }
   if (q.includes("material") || q.includes("ply") || q.includes("brand") || q.includes("hardware")) {
     return "Every with-material contract locks approved brands upfront in the BOQ: Century/Greenply BWP IS:710 plywood, Hettich/Hafele soft-close hardware, Jaquar/Kohler sanitaryware, Havells/Schneider electricals, and Jindal aluminum louvers with Saint-Gobain toughened glass.";

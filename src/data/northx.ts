@@ -310,8 +310,26 @@ export const ESTIMATOR_SIZE_OPTIONS: Record<ScopeKey, EstimatorSizeOption[]> = {
 
 export const SCOPE_RATES_PER_SQFT: Record<ScopeKey, Record<FinishTierKey, number>> = {
   Interior: { Essential: 1450, Premium: 2150, Luxury: 3100 },
-  Exterior: { Essential: 420, Premium: 680, Luxury: 1050 },
+  Exterior: { Essential: 225, Premium: 325, Luxury: 900 },
   "Full Turnkey": { Essential: 2250, Premium: 2950, Luxury: 3950 },
+};
+
+export const SCOPE_RATE_RANGES: Record<ScopeKey, Record<FinishTierKey, [number, number]>> = {
+  Exterior: {
+    Essential: [200, 250],
+    Premium: [300, 350],
+    Luxury: [800, 1000],
+  },
+  Interior: {
+    Essential: [1334, 1566],
+    Premium: [1978, 2322],
+    Luxury: [2852, 3348],
+  },
+  "Full Turnkey": {
+    Essential: [2070, 2430],
+    Premium: [2714, 3186],
+    Luxury: [3634, 4266],
+  },
 };
 
 export interface MaterialSpecRow {

@@ -314,7 +314,7 @@ export const LOCATION_SEO_PAGES: LocationSeoPage[] = [
       propertyProfile:
         "200–500 sq.yd. stilt+4 builder floors, wide-frontage corner kothis, and multi-generational family homes across Priyadarshini Vihar, Model Town, Civil Lines, and Hudson Lane.",
       typicalScope:
-        "Bare-shell to ready-to-move floor interiors (₹1,450–₹3,100/sq.ft.), damp-proofing for ground and first-floor units, and weather-sealed HPL/ACP + Jindal aluminium louver facades (₹420–₹1,050/sq.ft.).",
+        "Weather-sealed HPL/ACP + Jindal aluminium louver facades (approx. ₹200–₹250 Essential, ₹300–₹350 Premium, ₹800–₹1,000/sq.ft. Luxury), bare-shell to ready-to-move interiors (approx. ₹1,450–₹3,100/sq.ft.), and damp-proofing for ground and first-floor units.",
       studioAccess:
         "Headquartered right inside North Delhi at House No. 17, Priyadarshini Vihar (Bhama Shah Marg, opp. Guru Harkishan Public School, Delhi 110009) — open Tue–Sun, 10 AM–8 PM for physical swatch and hardware reviews.",
       localChecklist: [
@@ -898,12 +898,12 @@ export const GUIDE_SEO_PAGES: GuideSeoPage[] = [
         ],
       },
       {
-        heading: "3. Delhi NCR Facade Rate Guide (₹420–₹1,050/sq.ft.)",
-        body: "With-material exterior facade execution across North Delhi, West Delhi, and Gurgaon typically ranges from ₹420 to ₹1,050/sq.ft. of treated elevation area, depending on how louver profiles are combined with structural cladding sheets and balcony glazing. A clean combination of 4mm PVDF ACP cassettes (Aludecor/Viva/Eurobond) with exterior WPC louver accents sits toward the lower-to-mid band, whereas full 4-storey builder floor elevations combining Fundermax or Merino exterior HPL panels, heavy Jindal charcoal aluminium fins, 12mm Saint-Gobain toughened spigot glass railings, and architectural IP65 facade washers sit in the upper tier.",
+        heading: "3. Delhi NCR Facade Rate Guide (Approx. ₹200–₹1,000/sq.ft.)",
+        body: "Approx. with-material exterior facade execution across North Delhi, West Delhi, Noida, and Gurgaon starts from ₹200–₹250/sq.ft. (Essential), ₹300–₹350/sq.ft. (Premium), and ₹800–₹1,000/sq.ft. (Luxury) of treated elevation area — these are approximate indicative rates, not fixed prices. Final pricing depends on site measurement, structural framing, louver density, ACP/HPL brand choice, and balcony glass specifications.",
         bullets: [
-          "Essential Facade Tier (~₹420–₹600/sq.ft.): 4mm PVDF ACP framing + co-extruded exterior WPC louvers on epoxy-primed MS sub-frame.",
-          "Premium Facade Tier (~₹650–₹850/sq.ft.): Merino/Greenlam Clads HPL accents + Jindal powder-coated aluminium louvers + IP65 facade illumination.",
-          "Signature Builder-Floor Tier (~₹850–₹1,050/sq.ft.): Fundermax exterior HPL + heavy aluminium architectural fins + 12mm Saint-Gobain toughened glass railings.",
+          "Essential Facade Tier (Approx. ₹200–₹250/sq.ft.): Entry exterior cladding refresh and clean standard framing.",
+          "Premium Facade Tier (Approx. ₹300–₹350/sq.ft.): Upgraded exterior WPC/ACP detailing and improved weather-sealed framing.",
+          "Luxury Builder-Floor Tier (Approx. ₹800–₹1,000/sq.ft.): Flagship Fundermax exterior HPL, heavy Jindal aluminium architectural fins, 12mm toughened glass railings & IP65 facade lighting.",
         ],
       },
       {
@@ -1029,7 +1029,7 @@ export const GUIDE_SEO_PAGES: GuideSeoPage[] = [
     title: "Builder Floor Interior & Elevation Cost in North Delhi",
     metaTitle: "Builder Floor Interior & Facade Cost Delhi | North-X",
     metaDescription:
-      "Budget guide for North Delhi 200-500 sq.yd. builder floors: ₹1,450-₹3,100/sq.ft. interiors, ₹420-₹1,050/sq.ft. facades & full turnkey packages.",
+      "Budget guide for North Delhi 200-500 sq.yd. builder floors: approx. ₹200-₹1,000/sq.ft. facades, ₹1,450-₹3,100/sq.ft. interiors & turnkey packages.",
     excerpt:
       "A practical planning guide for North Delhi plot owners and builders covering bare-shell finishing, kitchen/wardrobe joinery, and modern front elevations.",
     sections: [
@@ -1038,7 +1038,7 @@ export const GUIDE_SEO_PAGES: GuideSeoPage[] = [
         body: "Rebuilding or finishing a stilt+4 builder floor on a 200 to 500 sq.yd. plot in Model Town, Pitampura, Ashok Vihar, Shalimar Bagh, or Punjabi Bagh requires separating interior finish budgets from exterior facade budgets and full structural turnkey contracts. Having transparent per-sq.ft. benchmarks early prevents plot owners and builders from under-budgeting plumbing waterproofing, electrical load distribution, and architectural front elevation detailing—three areas where late changes cost the most.",
         bullets: [
           "Bare-Shell to Ready-to-Move Interiors: ₹1,450–₹3,100/sq.ft. covering Century/Greenply BWP kitchens, Action Tesa HDHMR wardrobes, Saint-Gobain ceilings, SPC/stone flooring, Schneider electricals, and Jaquar/Kohler baths.",
-          "Exterior Front Elevation Cladding: ₹420–₹1,050/sq.ft. of facade surface for 4mm PVDF Aludecor/Viva ACP, Fundermax/Merino HPL, Jindal aluminium or WPC louvers, and 12mm Saint-Gobain toughened glass railings.",
+          "Exterior Front Elevation Cladding (Approx.): ₹200–₹250/sq.ft. (Essential), ₹300–₹350/sq.ft. (Premium), and ₹800–₹1,000/sq.ft. (Luxury) of facade surface — approximate rates, final quote confirmed after site measurement.",
           "Full Turnkey Construction + Finishing: ₹2,250–₹3,950/sq.ft. covering end-to-end civil structure, waterproofing, MEP, interiors, and facade execution under one milestone-linked contract.",
         ],
       },
@@ -1086,7 +1086,7 @@ export const GUIDE_SEO_PAGES: GuideSeoPage[] = [
       },
       {
         q: "What is the typical cost range for a builder floor front elevation in North Delhi?",
-        a: "With-material front elevation cladding—combining ACP/HPL, exterior aluminium or WPC louvers, and toughened glass railings—typically ranges from ₹420 to ₹1,050/sq.ft. of facade area.",
+        a: "Approx. front elevation cladding rates are ₹200–₹250/sq.ft. (Essential), ₹300–₹350/sq.ft. (Premium), and ₹800–₹1,000/sq.ft. (Luxury) — these are approximate indicative ranges, not fixed prices, finalized after site measurement.",
       },
       {
         q: "How do you prevent dampness between adjacent builder floors?",
@@ -1136,11 +1136,11 @@ export const GUIDE_SEO_PAGES: GuideSeoPage[] = [
         ],
       },
       {
-        heading: "4. Budgeting Your Facade (₹420–₹1,050/sq.ft.) & Maintenance Reality",
-        body: "Turnkey exterior facade execution across Delhi NCR typically runs ₹420–₹1,050/sq.ft. of clad area depending on material selection, louver spacing density, glass railing specification, and scaffolding height. While natural teak cladding demands sanding and PU re-polishing every 18 months, PVDF ACP, exterior compact HPL, and powder-coated Jindal aluminium louvers need only periodic water washdowns to clear Delhi dust—delivering far lower 15-year lifecycle cost and consistent property resale value.",
+        heading: "4. Budgeting Your Facade (Approx. ₹200–₹1,000/sq.ft.) & Maintenance Reality",
+        body: "Approx. exterior facade execution across Delhi NCR starts at ₹200–₹250/sq.ft. (Essential), ₹300–₹350/sq.ft. (Premium), and ₹800–₹1,000/sq.ft. (Luxury) — indicative approx. ranges only, not fixed prices. Final cost depends on site measurement, material spec, louver spacing density, glass railing scope, and scaffolding height.",
         bullets: [
-          "ACP + WPC Accent Package (~₹420–₹620/sq.ft.): Clean modern refresh for older kothis, Rohini corner plots, and compact residences.",
-          "HPL + Aluminium Louver + 12mm Saint-Gobain Glass (~₹700–₹1,050/sq.ft.): Flagship Model Town, Punjabi Bagh, and Gurgaon builder-floor architecture.",
+          "Essential / Premium Facade (Approx. ₹200–₹350/sq.ft.): Clean modern front elevation refresh for kothis, corner plots, and compact residences.",
+          "Luxury HPL + Aluminium Louver + 12mm Glass (Approx. ₹800–₹1,000/sq.ft.): Flagship Model Town, Pitampura, Noida & Gurgaon builder-floor architecture.",
         ],
       },
       {
@@ -1194,7 +1194,7 @@ export const GUIDE_SEO_PAGES: GuideSeoPage[] = [
       },
       {
         heading: "2. What Fixed-BOQ With-Material Turnkey Execution Delivers",
-        body: "Under a transparent with-material turnkey contract, one accountable team owns architectural working drawings, material procurement, trade sequencing, daily site supervision, and final snag-list handover. At North-X Exterior and Interior, every contract locks verified rate tiers—₹1,450–₹3,100/sq.ft. for bare-shell to ready-to-move interiors, ₹420–₹1,050/sq.ft. for exterior front elevations, or ₹2,250–₹3,950/sq.ft. for full structural-to-handover builds—eliminating mid-project rate escalations and trade finger-pointing.",
+        body: "Under a transparent with-material turnkey contract, one accountable team owns architectural working drawings, material procurement, trade sequencing, daily site supervision, and final snag-list handover. At North-X Exterior and Interior, every contract locks verified rate tiers—approx. ₹200–₹250/sq.ft. (Essential), ₹300–₹350/sq.ft. (Premium), and ₹800–₹1,000/sq.ft. (Luxury) for exterior front elevations, approx. ₹1,450–₹3,100/sq.ft. for interiors, or approx. ₹2,250–₹3,950/sq.ft. for full structural-to-handover builds (final price confirmed after site measurement).",
         bullets: [
           "Single-Point Accountability: Civil, waterproofing, electrical, Saint-Gobain ceilings, joinery, and facade work follow one unified milestone schedule.",
           "Bulk Brand Procurement: Direct sourcing of Century/Greenply, Action Tesa, Hettich/Hafele/Blum, and Jaquar/Kohler avoids retail markups.",

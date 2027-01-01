@@ -8,7 +8,7 @@ import {
   ESTIMATOR_SIZE_OPTIONS,
   FinishTierKey,
   PropertySizeKey,
-  SCOPE_RATES_PER_SQFT,
+  SCOPE_RATE_RANGES,
   ScopeKey,
 } from "@/data/northx";
 import { trackConversionClick, trackEvent } from "@/lib/analyticsClient";
@@ -18,7 +18,8 @@ const SCOPES: ScopeKey[] = ["Exterior", "Interior", "Full Turnkey"];
 
 function formatLakhs(amount: number): string {
   const lakhs = amount / 100000;
-  return `₹${lakhs.toFixed(1)}L`;
+  const rounded = Math.round(lakhs * 100) / 100;
+  return Number.isInteger(rounded * 10) ? `₹${rounded.toFixed(1)}L` : `₹${rounded.toFixed(2)}L`;
 }
 
 function normalizeIndianMobile(input: string): string | null {
@@ -52,10 +53,10 @@ export default function CostEstimator() {
   const sizeOptions = ESTIMATOR_SIZE_OPTIONS[scope];
   const activeOption = sizeOptions.find((opt) => opt.key === size) ?? sizeOptions[0];
   const area = activeOption.sqFt;
-  const rate = SCOPE_RATES_PER_SQFT[scope][tier];
-  const baseTotal = area * rate;
-  const lowEstimate = Math.round(baseTotal * 0.92);
-  const highEstimate = Math.round(baseTotal * 1.08);
+  const [minRate, maxRate] = SCOPE_RATE_RANGES[scope][tier];
+  const lowEstimate = Math.round(area * minRate);
+  const highEstimate = Math.round(area * maxRate);
+  const rateRangeText = `₹${minRate.toLocaleString("en-IN")}–₹${maxRate.toLocaleString("en-IN")}/sq.ft.`;
 
   const handleScopeChange = (nextScope: ScopeKey) => {
     setScope(nextScope);
@@ -93,7 +94,7 @@ export default function CostEstimator() {
           projectLocality: "Delhi NCR",
           inquiryType: `${scope} (${tier} Tier)`,
           propertySize: activeOption.key,
-          budgetTier: `${formatLakhs(lowEstimate)} – ${formatLakhs(highEstimate)}`,
+          budgetTier: `${formatLakhs(lowEstimate)} – ${formatLakhs(highEstimate)} (Approx.)`,
           timelineToStart: "Instant WhatsApp Estimate",
           website: honeypot,
         }),
@@ -104,7 +105,7 @@ export default function CostEstimator() {
         setWaError(data.error || "Could not save your request. Please call us directly.");
         return;
       }
-      const waMsg = `Hi Tarun ji (North-X), I checked the estimator for ${activeOption.buttonLabel} (${scope}, ${tier}: ${formatLakhs(lowEstimate)} – ${formatLakhs(highEstimate)}). My WhatsApp: +91 ${digits}. Please share a clear breakdown.`;
+      const waMsg = `Hi Tarun ji (North-X), I checked the approx. estimator for ${activeOption.buttonLabel} (${scope}, ${tier}: ${formatLakhs(lowEstimate)} – ${formatLakhs(highEstimate)} approx. @ ${rateRangeText}). My WhatsApp: +91 ${digits}. Please share an exact breakdown.`;
       const url = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
       setWaSavedUrl(url);
       trackConversionClick("whatsapp");
@@ -137,7 +138,7 @@ export default function CostEstimator() {
           projectLocality: locality.trim(),
           inquiryType: `${scope} (${tier} Tier)`,
           propertySize: activeOption.key,
-          budgetTier: `${formatLakhs(lowEstimate)} – ${formatLakhs(highEstimate)}`,
+          budgetTier: `${formatLakhs(lowEstimate)} – ${formatLakhs(highEstimate)} (Approx.)`,
           timelineToStart: "Immediate BOQ Review",
           website: honeypot,
         }),
@@ -247,21 +248,24 @@ export default function CostEstimator() {
           <div className="lg:col-span-5">
             <div className="rounded-xl border border-brass/35 bg-white/[0.04] p-7">
               <p className="text-[11px] font-semibold tracking-[0.2em] text-brass uppercase">
-                Estimated With-Material Range
+                Approx. With-Material Estimate
               </p>
-              <div className="mt-3 flex items-baseline gap-2">
+              <div className="mt-3 flex flex-wrap items-baseline gap-2.5">
                 <span className="font-serif text-4xl font-semibold tabular-nums text-offwhite sm:text-5xl">
                   {formatLakhs(lowEstimate)} – {formatLakhs(highEstimate)}
                 </span>
+                <span className="rounded-full border border-brass/45 bg-brass/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-brass uppercase">
+                  Approx.
+                </span>
               </div>
               <p className="mt-2 text-xs tabular-nums text-offwhite/65">
-                Based on {activeOption.label} · ₹{rate.toLocaleString("en-IN")}/sq.ft.
-                indicative {tier} specification.
+                Based on {activeOption.label} · {rateRangeText} approx. {tier}{" "}
+                specification.
               </p>
               <p className="mt-1.5 text-[11px] text-brass/90">
                 {scope === "Exterior"
-                  ? "Includes galvanized MS sub-frame, HPL/ACP/WPC louver cladding & installation. Final quote depends on site elevation area."
-                  : "Projects start from ₹2.0L (avg. upgrades ₹2L – ₹5L). Select 2BHK–Villa for full homes."}
+                  ? "Approx. rate only (not a fixed price). Final quote depends on site measurement, MS sub-frame & HPL/ACP/WPC louver selection."
+                  : "Approx. estimate only (not a fixed price). Projects start from ₹2.0L (avg. upgrades ₹2L – ₹5L); select 2BHK–Villa for full homes."}
               </p>
 
               <div className="mt-5 space-y-2 border-t border-offwhite/10 pt-4 text-xs text-offwhite/80">
