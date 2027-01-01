@@ -7,7 +7,7 @@ import LocationFooter from "@/components/LocationFooter";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { BRAND } from "@/data/northx";
 import { LOCATION_SEO_PAGES, SERVICE_SEO_PAGES } from "@/data/seo-pages";
-import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, safeJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return SERVICE_SEO_PAGES.map((s) => ({ slug: s.slug }));
@@ -62,7 +62,7 @@ export default async function ServiceDetailPage({
       telephone: "+91-70113-92986",
       email: BRAND.email,
     },
-    areaServed: ["Delhi", "North Delhi", "West Delhi", "Gurgaon", "Delhi NCR"],
+    areaServed: ["Delhi", "North Delhi", "West Delhi", "Gurgaon", "Noida", "Delhi NCR"],
     description: service.metaDescription,
   };
 
@@ -88,15 +88,15 @@ export default async function ServiceDetailPage({
     <main className="min-h-screen bg-offwhite text-charcoal">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(serviceJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
       />
       <Navbar />
 

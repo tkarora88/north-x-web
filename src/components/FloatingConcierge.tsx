@@ -31,6 +31,7 @@ export default function FloatingConcierge() {
   const [leadName, setLeadName] = useState("");
   const [leadPhone, setLeadPhone] = useState("");
   const [leadLocality, setLeadLocality] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [leadSaved, setLeadSaved] = useState(false);
   const [leadError, setLeadError] = useState("");
   const [leadBusy, setLeadBusy] = useState(false);
@@ -57,13 +58,24 @@ export default function FloatingConcierge() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: trimmed }),
+        body: JSON.stringify({ message: trimmed.slice(0, 500) }),
       });
-      const data = await res.json();
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", text: data.reply || "How can I assist with your project?" },
-      ]);
+      const isJson = res.headers.get("content-type")?.includes("application/json");
+      const data = isJson ? await res.json() : {};
+      if (!res.ok) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: "assistant",
+            text: "Please enter your details below or tap WhatsApp so our project team can reply right away.",
+          },
+        ]);
+      } else {
+        setMessages((prev) => [
+          ...prev,
+          { role: "assistant", text: data.reply || "How can I assist with your project?" },
+        ]);
+      }
       setShowLeadCapture(true);
     } catch {
       setMessages((prev) => [
@@ -82,9 +94,11 @@ export default function FloatingConcierge() {
   async function saveChatLead(e: React.FormEvent) {
     e.preventDefault();
     setLeadError("");
-    const digits = leadPhone.replace(/\D/g, "").slice(-10);
-    if (digits.length < 10) {
-      setLeadError("Please enter a valid 10-digit mobile number.");
+    let digits = leadPhone.replace(/\D/g, "");
+    if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+    else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      setLeadError("Please enter a valid 10-digit Indian mobile number.");
       return;
     }
     setLeadBusy(true);
@@ -101,13 +115,15 @@ export default function FloatingConcierge() {
           propertySize: "3BHK / Builder Floor",
           budgetTier: "₹12–25 lakh",
           timelineToStart: "Consultation Requested",
+          website: honeypot,
         }),
       });
       if (res.ok) {
         setLeadSaved(true);
         trackEvent("lead_submitted", { locality: leadLocality.trim() });
       } else {
-        const data = await res.json().catch(() => ({}));
+        const isJson = res.headers.get("content-type")?.includes("application/json");
+        const data = isJson ? await res.json().catch(() => ({})) : {};
         setLeadError(data.error || "Could not submit. Please check your details.");
       }
     } catch {
@@ -180,6 +196,17 @@ export default function FloatingConcierge() {
                 </p>
                 <input
                   type="text"
+                  name="website"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+                <input
+                  type="text"
+                  maxLength={80}
                   required
                   placeholder="Name"
                   value={leadName}
@@ -190,6 +217,7 @@ export default function FloatingConcierge() {
                   type="tel"
                   inputMode="numeric"
                   autoComplete="tel"
+                  maxLength={16}
                   required
                   placeholder="10-digit Mobile"
                   value={leadPhone}
@@ -198,8 +226,9 @@ export default function FloatingConcierge() {
                 />
                 <input
                   type="text"
+                  maxLength={120}
                   required
-                  placeholder="Locality (e.g., Model Town, Gurgaon)"
+                  placeholder="Locality (e.g., Model Town, Noida, Gurgaon)"
                   value={leadLocality}
                   onChange={(e) => setLeadLocality(e.target.value)}
                   className="w-full rounded-lg border border-charcoal/20 px-2.5 py-1.5 text-xs"
@@ -247,6 +276,7 @@ export default function FloatingConcierge() {
           >
             <input
               type="text"
+              maxLength={500}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask rates, brands, locality..."
@@ -261,6 +291,9 @@ export default function FloatingConcierge() {
               <Send className="h-3.5 w-3.5" />
             </button>
           </form>
+          <p className="border-t border-charcoal/5 bg-offwhite px-3 py-1.5 text-center text-[10px] text-charcoal/60">
+            AI answers are indicative; final rates are confirmed via written BOQ.
+          </p>
         </div>
       )}
 

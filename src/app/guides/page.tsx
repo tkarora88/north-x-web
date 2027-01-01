@@ -6,7 +6,7 @@ import LocationFooter from "@/components/LocationFooter";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { BRAND } from "@/data/northx";
 import { GUIDE_SEO_PAGES } from "@/data/seo-pages";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, safeJsonLd, SITE_URL } from "@/lib/seo";
 
 const GUIDES_TITLE = "Delhi Interior & Facade Cost Guides | North-X";
 const GUIDES_DESCRIPTION =
@@ -50,7 +50,7 @@ export default function GuidesIndexPage() {
     <main className="min-h-screen bg-offwhite text-charcoal">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <Navbar />
 

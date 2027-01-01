@@ -7,7 +7,7 @@ import LocationFooter from "@/components/LocationFooter";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { BRAND } from "@/data/northx";
 import { LOCATION_SEO_PAGES, SERVICE_SEO_PAGES } from "@/data/seo-pages";
-import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, safeJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return LOCATION_SEO_PAGES.map((l) => ({ slug: l.slug }));
@@ -73,11 +73,11 @@ export default async function LocationDetailPage({
     <main className="min-h-screen bg-offwhite text-charcoal">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
       />
       <Navbar />
 

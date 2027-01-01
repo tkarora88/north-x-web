@@ -2,9 +2,11 @@ import { promises as fs } from "fs";
 import os from "os";
 import path from "path";
 
+export type LeadSource = "Form" | "Chatbot" | "Calculator" | "WhatsApp Estimator";
+
 export interface LeadRecord {
   timestamp: string;
-  leadSource: "Form" | "Chatbot" | "Calculator";
+  leadSource: LeadSource;
   clientName: string;
   phoneNumber: string;
   projectLocality: string;
@@ -18,10 +20,18 @@ export interface LeadRecord {
   notes?: string;
 }
 
+export type AnalyticsEventType =
+  | "pageview"
+  | "locality_view"
+  | "estimator_calc"
+  | "lead_submitted"
+  | "chat_started"
+  | "cta_click";
+
 export interface AnalyticsEvent {
   timestamp: string;
   sessionId: string;
-  eventType: "pageview" | "locality_view" | "estimator_calc" | "lead_submitted" | "chat_started";
+  eventType: AnalyticsEventType;
   path: string;
   locality?: string;
   utmSource?: string;
@@ -33,6 +43,35 @@ export interface AnalyticsEvent {
 const PRIMARY_DATA_DIR = path.join(process.cwd(), ".data");
 const FALLBACK_DATA_DIR = path.join(os.tmpdir(), "north-x-data");
 
+// In-process queue prevents overlapping read-modify-write corruption on local dev JSON stores
+let fileWriteQueue: Promise<unknown> = Promise.resolve();
+
+function sanitizeSpreadsheetCell(value: unknown): string {
+  const str = String(value ?? "").replace(/\r?\n/g, " ");
+  if (/^[=+\-@\t\r]/.test(str)) {
+    return `'${str}`;
+  }
+  return str;
+}
+
+function sanitizeSingleLine(value: unknown): string {
+  return String(value ?? "").replace(/[\r\n\u0000-\u001f\u007f]/g, " ").trim();
+}
+
+function parseSafeHttpsUrl(raw: string | undefined, requiredHostname?: string): URL | null {
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw.trim());
+    if (parsed.protocol !== "https:") return null;
+    if (requiredHostname && parsed.hostname.toLowerCase() !== requiredHostname.toLowerCase()) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 async function readJsonArray<T>(filePath: string): Promise<T[]> {
   try {
     const raw = await fs.readFile(filePath, "utf8");
@@ -43,24 +82,33 @@ async function readJsonArray<T>(filePath: string): Promise<T[]> {
   }
 }
 
-async function appendJsonArray<T>(fileName: string, entry: T, maxItems = 1000) {
-  for (const dir of [PRIMARY_DATA_DIR, FALLBACK_DATA_DIR]) {
-    try {
-      await fs.mkdir(dir, { recursive: true });
-      const filePath = path.join(dir, fileName);
-      const existing = await readJsonArray<T>(filePath);
-      existing.unshift(entry);
-      await fs.writeFile(
-        filePath,
-        JSON.stringify(existing.slice(0, maxItems), null, 2),
-        "utf8"
-      );
-      return true;
-    } catch {
-      // Try next writable directory (e.g. /tmp fallback on read-only serverless)
+async function appendJsonArray<T>(fileName: string, entry: T, maxItems = 1000): Promise<boolean> {
+  const runWrite = async (): Promise<boolean> => {
+    for (const dir of [PRIMARY_DATA_DIR, FALLBACK_DATA_DIR]) {
+      const tmpPath = path.join(dir, `${fileName}.${process.pid}.${Date.now()}.tmp`);
+      try {
+        await fs.mkdir(dir, { recursive: true });
+        const filePath = path.join(dir, fileName);
+        const existing = await readJsonArray<T>(filePath);
+        existing.unshift(entry);
+        await fs.writeFile(
+          tmpPath,
+          JSON.stringify(existing.slice(0, maxItems), null, 2),
+          "utf8"
+        );
+        await fs.rename(tmpPath, filePath);
+        return true;
+      } catch {
+        await fs.unlink(tmpPath).catch(() => {});
+        // Try next writable directory (e.g. /tmp fallback on read-only serverless)
+      }
     }
-  }
-  return false;
+    return false;
+  };
+
+  const queued = fileWriteQueue.then(runWrite, runWrite);
+  fileWriteQueue = queued.catch(() => {});
+  return queued;
 }
 
 async function readDataFile<T>(fileName: string): Promise<T[]> {
@@ -73,93 +121,141 @@ export async function forwardToGoogleSheets(
   sheetTab: "Leads" | "Visitor Analytics",
   payload: Record<string, unknown>
 ): Promise<boolean> {
-  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
-  if (!webhookUrl) return false;
+  const safeUrl = parseSafeHttpsUrl(process.env.GOOGLE_SHEETS_WEBHOOK_URL, "script.google.com");
+  if (!safeUrl) return false;
+
+  const sanitizedPayload: Record<string, string> = {};
+  for (const [key, value] of Object.entries(payload)) {
+    sanitizedPayload[key] = sanitizeSpreadsheetCell(value);
+  }
 
   try {
-    const res = await fetch(webhookUrl, {
+    const res = await fetch(safeUrl.toString(), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sheetTab, ...payload }),
+      redirect: "follow",
+      signal: AbortSignal.timeout(4000),
+      body: JSON.stringify({ sheetTab, ...sanitizedPayload }),
     });
-    return res.ok;
+    if (!res.ok) {
+      console.error("Sheets sync failed with status:", res.status);
+      return false;
+    }
+    return true;
   } catch {
+    console.error("Sheets sync request error");
     return false;
   }
 }
 
-export async function sendWhatsAppAlert(lead: LeadRecord): Promise<boolean> {
+export async function sendWhatsAppAlert(lead: LeadRecord): Promise<{ configured: boolean; sent: boolean }> {
   const message = [
-    `*New North-X Lead (${lead.leadSource})*`,
-    `Name: ${lead.clientName}`,
-    `Phone: ${lead.phoneNumber}`,
-    `Locality: ${lead.projectLocality}`,
-    `Scope: ${lead.inquiryType}`,
-    `Size: ${lead.propertySize}`,
-    `Budget: ${lead.budgetTier}`,
-    `Timeline: ${lead.timelineToStart}`,
+    `*New North-X Lead (${sanitizeSingleLine(lead.leadSource)})*`,
+    `Name: ${sanitizeSingleLine(lead.clientName)}`,
+    `Phone: ${sanitizeSingleLine(lead.phoneNumber)}`,
+    `Locality: ${sanitizeSingleLine(lead.projectLocality)}`,
+    `Scope: ${sanitizeSingleLine(lead.inquiryType)}`,
+    `Size: ${sanitizeSingleLine(lead.propertySize)}`,
+    `Budget: ${sanitizeSingleLine(lead.budgetTier)}`,
+    `Timeline: ${sanitizeSingleLine(lead.timelineToStart)}`,
   ].join("\n");
 
-  const callmebotKey = process.env.CALLMEBOT_API_KEY;
-  const targetPhone = process.env.WHATSAPP_NOTIFY_PHONE || "917011392986";
+  const callmebotKey = process.env.CALLMEBOT_API_KEY?.trim();
+  const targetPhone = sanitizeSingleLine(process.env.WHATSAPP_NOTIFY_PHONE || "917011392986");
+  const webhookUrl = parseSafeHttpsUrl(process.env.WHATSAPP_WEBHOOK_URL);
+
+  let configured = false;
   let sent = false;
 
   if (callmebotKey) {
+    configured = true;
     try {
       const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(
         targetPhone
       )}&text=${encodeURIComponent(message)}&apikey=${encodeURIComponent(callmebotKey)}`;
-      const res = await fetch(url, { method: "GET" });
-      if (res.ok) sent = true;
+      const res = await fetch(url, {
+        method: "GET",
+        redirect: "error",
+        signal: AbortSignal.timeout(4000),
+      });
+      if (res.ok) {
+        sent = true;
+      } else {
+        console.error("CallMeBot alert failed with status:", res.status);
+      }
     } catch {
-      // Non-fatal; local/Sheets logging continues
+      console.error("CallMeBot alert request error");
     }
   }
 
-  const webhookUrl = process.env.WHATSAPP_WEBHOOK_URL;
   if (webhookUrl) {
+    configured = true;
     try {
-      const res = await fetch(webhookUrl, {
+      const res = await fetch(webhookUrl.toString(), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        redirect: "error",
+        signal: AbortSignal.timeout(4000),
         body: JSON.stringify({ to: targetPhone, message, lead }),
       });
-      if (res.ok) sent = true;
+      if (res.ok) {
+        sent = true;
+      } else {
+        console.error("WhatsApp webhook alert failed with status:", res.status);
+      }
     } catch {
-      // Non-fatal
+      console.error("WhatsApp webhook request error");
     }
   }
 
-  return sent;
+  return { configured, sent };
 }
 
-export async function forwardToMarketingOs(lead: LeadRecord): Promise<boolean> {
-  const baseUrl = process.env.NORTHX_MARKETING_OS_URL;
-  if (!baseUrl) return false;
-  const endpoint = `${baseUrl.replace(/\/+$/, "")}/api/webhooks/leads`;
+export async function forwardToMarketingOs(lead: LeadRecord): Promise<{ configured: boolean; sent: boolean }> {
+  const safeBaseUrl = parseSafeHttpsUrl(process.env.NORTHX_MARKETING_OS_URL);
+  if (!safeBaseUrl) return { configured: false, sent: false };
+
+  const webhookSecret = process.env.NORTHX_WEBHOOK_SECRET?.trim();
+  if (!webhookSecret) {
+    console.error("Marketing OS webhook skipped: missing NORTHX_WEBHOOK_SECRET");
+    return { configured: true, sent: false };
+  }
+
+  const endpoint = `${safeBaseUrl.toString().replace(/\/+$/, "")}/api/webhooks/leads`;
   try {
     const res = await fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...(process.env.NORTHX_WEBHOOK_SECRET
-          ? { "x-northx-secret": process.env.NORTHX_WEBHOOK_SECRET }
-          : {}),
+        "x-northx-secret": webhookSecret,
       },
+      redirect: "error",
       signal: AbortSignal.timeout(4000),
       body: JSON.stringify(lead),
     });
-    return res.ok;
+    if (!res.ok) {
+      console.error("Marketing OS webhook failed with status:", res.status);
+      return { configured: true, sent: false };
+    }
+    return { configured: true, sent: true };
   } catch {
-    return false;
+    console.error("Marketing OS webhook request error");
+    return { configured: true, sent: false };
   }
 }
 
-export async function saveLead(
-  lead: LeadRecord
-): Promise<{ syncedToSheets: boolean; whatsappAlertSent: boolean; syncedToMarketingOs: boolean }> {
+export async function saveLead(lead: LeadRecord): Promise<{
+  configuredSinks: number;
+  syncedToSheets: boolean;
+  whatsappAlertSent: boolean;
+  syncedToMarketingOs: boolean;
+}> {
   await appendJsonArray("inquiries.json", lead);
-  const [syncedToSheets, whatsappAlertSent, syncedToMarketingOs] = await Promise.all([
+
+  const sheetsConfigured = Boolean(
+    parseSafeHttpsUrl(process.env.GOOGLE_SHEETS_WEBHOOK_URL, "script.google.com")
+  );
+  const [syncedToSheets, whatsappResult, marketingOsResult] = await Promise.all([
     forwardToGoogleSheets("Leads", {
       Timestamp: lead.timestamp,
       "Lead Source": lead.leadSource,
@@ -175,7 +271,18 @@ export async function saveLead(
     sendWhatsAppAlert(lead),
     forwardToMarketingOs(lead),
   ]);
-  return { syncedToSheets, whatsappAlertSent, syncedToMarketingOs };
+
+  const configuredSinks =
+    (sheetsConfigured ? 1 : 0) +
+    (whatsappResult.configured ? 1 : 0) +
+    (marketingOsResult.configured ? 1 : 0);
+
+  return {
+    configuredSinks,
+    syncedToSheets,
+    whatsappAlertSent: whatsappResult.sent,
+    syncedToMarketingOs: marketingOsResult.sent,
+  };
 }
 
 export async function getLeads(): Promise<LeadRecord[]> {
@@ -184,15 +291,6 @@ export async function getLeads(): Promise<LeadRecord[]> {
 
 export async function saveAnalyticsEvent(event: AnalyticsEvent) {
   await appendJsonArray("analytics.json", event, 5000);
-  await forwardToGoogleSheets("Visitor Analytics", {
-    Timestamp: event.timestamp,
-    "Session ID": event.sessionId,
-    "Event Type": event.eventType,
-    Path: event.path,
-    Locality: event.locality ?? "",
-    "UTM Source": event.utmSource ?? "",
-    "Search Keyword": event.utmKeyword ?? "",
-  });
 }
 
 export async function getAnalyticsEvents(): Promise<AnalyticsEvent[]> {

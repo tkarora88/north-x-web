@@ -242,6 +242,13 @@ export const CORE_SERVICES = [
 export type PropertySizeKey =
   | "Starter / Room"
   | "Kitchen / Facade"
+  | "Modular Kitchen"
+  | "Small Facade"
+  | "1-Floor Balcony / Gate"
+  | "2-Floor Front"
+  | "3-Floor Front"
+  | "4-Floor Builder Floor"
+  | "Corner Plot / Villa"
   | "2BHK"
   | "3BHK"
   | "4BHK"
@@ -250,14 +257,55 @@ export type PropertySizeKey =
 export type FinishTierKey = "Essential" | "Premium" | "Luxury";
 export type ScopeKey = "Interior" | "Exterior" | "Full Turnkey";
 
+export interface EstimatorSizeOption {
+  key: PropertySizeKey;
+  buttonLabel: string;
+  label: string;
+  sqFt: number;
+}
+
 export const PROPERTY_AREAS: Record<PropertySizeKey, { label: string; sqFt: number }> = {
   "Starter / Room": { label: "Starter / 1 Room (~150 sq.ft.)", sqFt: 150 },
   "Kitchen / Facade": { label: "Kitchen / Small Facade (~300 sq.ft.)", sqFt: 300 },
+  "Modular Kitchen": { label: "Modular Kitchen (~300 sq.ft.)", sqFt: 300 },
+  "Small Facade": { label: "Small Front Facade (~500 sq.ft.)", sqFt: 500 },
+  "1-Floor Balcony / Gate": { label: "1-Floor Balcony / Gate Facade (~800 sq.ft.)", sqFt: 800 },
+  "2-Floor Front": { label: "2-Floor Front Elevation (~1,300 sq.ft.)", sqFt: 1300 },
+  "3-Floor Front": { label: "3-Floor Front Elevation (~1,900 sq.ft.)", sqFt: 1900 },
+  "4-Floor Builder Floor": { label: "4-Floor Builder Floor Facade (~2,600 sq.ft.)", sqFt: 2600 },
+  "Corner Plot / Villa": { label: "Corner Plot / Villa Facade (~3,800 sq.ft.)", sqFt: 3800 },
   "2BHK": { label: "2 BHK (~1,150 sq.ft.)", sqFt: 1150 },
   "3BHK": { label: "3 BHK (~1,650 sq.ft.)", sqFt: 1650 },
   "4BHK": { label: "4 BHK (~2,300 sq.ft.)", sqFt: 2300 },
   "Builder Floor": { label: "Builder Floor (~2,700 sq.ft.)", sqFt: 2700 },
   Villa: { label: "Independent Villa (~4,000 sq.ft.)", sqFt: 4000 },
+};
+
+export const ESTIMATOR_SIZE_OPTIONS: Record<ScopeKey, EstimatorSizeOption[]> = {
+  Interior: [
+    { key: "Starter / Room", buttonLabel: "Starter / 1 Room", label: "Starter / 1 Room (~150 sq.ft.)", sqFt: 150 },
+    { key: "Modular Kitchen", buttonLabel: "Modular Kitchen", label: "Modular Kitchen (~300 sq.ft.)", sqFt: 300 },
+    { key: "2BHK", buttonLabel: "2BHK", label: "2 BHK (~1,150 sq.ft.)", sqFt: 1150 },
+    { key: "3BHK", buttonLabel: "3BHK", label: "3 BHK (~1,650 sq.ft.)", sqFt: 1650 },
+    { key: "4BHK", buttonLabel: "4BHK", label: "4 BHK (~2,300 sq.ft.)", sqFt: 2300 },
+    { key: "Builder Floor", buttonLabel: "Builder Floor", label: "Builder Floor (~2,700 sq.ft.)", sqFt: 2700 },
+    { key: "Villa", buttonLabel: "Villa", label: "Independent Villa (~4,000 sq.ft.)", sqFt: 4000 },
+  ],
+  Exterior: [
+    { key: "Small Facade", buttonLabel: "Small Facade (~500 sq.ft.)", label: "Small Front Facade (~500 sq.ft.)", sqFt: 500 },
+    { key: "1-Floor Balcony / Gate", buttonLabel: "1-Floor Balcony / Gate", label: "1-Floor Balcony / Gate Facade (~800 sq.ft.)", sqFt: 800 },
+    { key: "2-Floor Front", buttonLabel: "2-Floor Elevation", label: "2-Floor Front Elevation (~1,300 sq.ft.)", sqFt: 1300 },
+    { key: "3-Floor Front", buttonLabel: "3-Floor Elevation", label: "3-Floor Front Elevation (~1,900 sq.ft.)", sqFt: 1900 },
+    { key: "4-Floor Builder Floor", buttonLabel: "4-Floor Builder Floor", label: "4-Floor Builder Floor Facade (~2,600 sq.ft.)", sqFt: 2600 },
+    { key: "Corner Plot / Villa", buttonLabel: "Corner Plot / Villa", label: "Corner Plot / Villa Facade (~3,800 sq.ft.)", sqFt: 3800 },
+  ],
+  "Full Turnkey": [
+    { key: "2BHK", buttonLabel: "2BHK", label: "2 BHK Full Turnkey (~1,150 sq.ft.)", sqFt: 1150 },
+    { key: "3BHK", buttonLabel: "3BHK", label: "3 BHK Full Turnkey (~1,650 sq.ft.)", sqFt: 1650 },
+    { key: "4BHK", buttonLabel: "4BHK", label: "4 BHK Full Turnkey (~2,300 sq.ft.)", sqFt: 2300 },
+    { key: "Builder Floor", buttonLabel: "Builder Floor", label: "Builder Floor Full Turnkey (~2,700 sq.ft.)", sqFt: 2700 },
+    { key: "Villa", buttonLabel: "Villa", label: "Independent Villa Full Turnkey (~4,000 sq.ft.)", sqFt: 4000 },
+  ],
 };
 
 export const SCOPE_RATES_PER_SQFT: Record<ScopeKey, Record<FinishTierKey, number>> = {

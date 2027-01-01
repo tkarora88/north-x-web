@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import LocationFooter from "@/components/LocationFooter";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { BRAND, FLAGSHIP_PROJECTS } from "@/data/northx";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, safeJsonLd, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   return FLAGSHIP_PROJECTS.map((project) => ({ slug: project.id }));
@@ -127,11 +127,11 @@ export default async function ProjectCaseStudyPage({
     <main className="min-h-screen bg-offwhite text-charcoal">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudyJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(caseStudyJsonLd) }}
       />
       <Navbar />
 

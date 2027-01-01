@@ -44,9 +44,11 @@ export default function AdminAnalyticsPage() {
     try {
       const res = await fetch("/api/admin/analytics", {
         headers: { "x-admin-key": adminKey },
+        cache: "no-store",
       });
-      if (!res.ok) {
-        setError("Invalid admin key.");
+      const isJson = res.headers.get("content-type")?.includes("application/json");
+      if (!res.ok || !isJson) {
+        setError("Invalid admin passkey.");
         setData(null);
       } else {
         setData(await res.json());
@@ -92,8 +94,8 @@ export default function AdminAnalyticsPage() {
               Admin Authentication Required
             </div>
             <p className="mt-2 text-xs text-charcoal/70">
-              Enter your <code>ADMIN_ANALYTICS_KEY</code> to inspect private
-              visitor sessions, locality engagement, and captured leads.
+              Enter your private admin passkey to inspect visitor sessions,
+              locality engagement, and captured leads.
             </p>
             <input
               type="password"

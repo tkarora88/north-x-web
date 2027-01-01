@@ -4,7 +4,7 @@ import { Plus_Jakarta_Sans, Cormorant_Garamond } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { BRAND } from "@/data/northx";
-import { SITE_URL } from "@/lib/seo";
+import { safeJsonLd, SITE_URL } from "@/lib/seo";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -141,6 +141,7 @@ export default function RootLayout({
       "Punjabi Bagh, Delhi",
       "Paschim Vihar, Delhi",
       "Gurgaon, Delhi NCR",
+      "Noida, Delhi NCR",
       "Delhi NCR",
     ],
     sameAs: [
@@ -187,34 +188,35 @@ export default function RootLayout({
     sameAs: [BRAND.houzzUrl],
   };
 
-  const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+  const rawGaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+  const gaId = rawGaId && /^(G|AW|GT)-[A-Z0-9-]+$/.test(rawGaId) ? rawGaId : undefined;
 
   return (
     <html lang="en" className={`${plusJakarta.variable} ${cormorant.variable}`}>
       <body className="font-sans antialiased bg-offwhite text-charcoal">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteJsonLd) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(personJsonLd) }}
         />
         {gaId ? (
           <>
             <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`}
               strategy="afterInteractive"
             />
             <Script id="google-analytics-ga4" strategy="afterInteractive">
               {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${gaId}', { page_path: window.location.pathname });`}
+gtag('config', ${JSON.stringify(gaId)}, { page_path: window.location.pathname });`}
             </Script>
           </>
         ) : null}

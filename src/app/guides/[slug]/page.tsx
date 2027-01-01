@@ -7,7 +7,7 @@ import LocationFooter from "@/components/LocationFooter";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { BRAND } from "@/data/northx";
 import { GUIDE_SEO_PAGES, LOCATION_SEO_PAGES, SERVICE_SEO_PAGES } from "@/data/seo-pages";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, safeJsonLd, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   return GUIDE_SEO_PAGES.map((g) => ({ slug: g.slug }));
@@ -100,16 +100,16 @@ export default async function GuideDetailPage({
     <main className="min-h-screen bg-offwhite text-charcoal">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(articleJsonLd) }}
       />
       {faqJsonLd ? (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
         />
       ) : null}
       <Navbar />

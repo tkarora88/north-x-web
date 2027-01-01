@@ -734,6 +734,46 @@ export const LOCATION_SEO_PAGES: LocationSeoPage[] = [
       },
     ],
   },
+  {
+    slug: "noida",
+    localityName: "Noida & Greater Noida",
+    regionLabel: "Delhi NCR · Commercial & Residential Facades",
+    h1: "Front Elevation, HPL, ACP & Interior Contractor in Noida",
+    metaTitle: "HPL, ACP Front Elevation & Interior Noida | North-X",
+    metaDescription:
+      "Front elevation contractor in Noida for Fundermax HPL cladding, 4mm PVDF ACP, WPC & aluminium louvers, and turnkey interiors starting from ₹2L.",
+    intro:
+      "Serving residential kothis, builder floors, and commercial buildings across Noida Sectors 15A, 44, 50, 62, 128, and Greater Noida, North-X executes weather-sealed HPL, ACP, and WPC louver front elevations alongside starter-to-turnkey interiors.",
+    popularServices: [
+      "HPL sheet installation (Fundermax / Merino) & 4mm PVDF ACP front elevations",
+      "Exterior WPC & Jindal aluminium louvers with 12mm toughened glass railings",
+      "Starter room/office upgrades (from ₹2L) & full turnkey residential interiors",
+    ],
+    nearbyClusters: ["Sector 15A", "Sector 44", "Sector 50", "Sector 62", "Sector 128", "Greater Noida"],
+    localContext: {
+      propertyProfile:
+        "Independent kothis, corporate office fronts, showrooms, and modern builder plots across Noida Sectors 15A, 44, 50, 62, Expressway Sector 128, and Greater Noida.",
+      typicalScope:
+        "With-material exterior facade execution (4mm PVDF ACP cassettes, ventilated HPL cladding, aluminium/WPC louvers, IP65 lighting) and modular interior packages with written, brand-locked rates.",
+      studioAccess:
+        "Coordinated directly by Founder Tarun Kumar and our NCR facade supervisors from Priyadarshini Vihar, Delhi 110009, using off-site MS/ACP pre-fabrication to shorten Noida on-site installation time.",
+      localChecklist: [
+        "High-wind-load SS-304 fasteners and ventilated 25–40mm air-gap sub-frames for open Expressway exposures",
+        "Noida Authority / society RWA entry passes, daytime noise windows, and external scaffolding safety netting",
+        "Genuine 4mm PVDF exterior ACP and UV-rated HPL specs documented upfront in the signed BOQ",
+      ],
+    },
+    faqs: [
+      {
+        q: "Does North-X take up front elevation HPL and ACP projects in Noida?",
+        a: "Yes. We execute both residential kothi elevations and commercial/showroom HPL, ACP, and WPC louver cladding across Noida Sectors 15A, 44, 50, 62, 128, and Greater Noida.",
+      },
+      {
+        q: "Do you handle commercial facade projects outside Delhi NCR too?",
+        a: "Yes. For Noida-headquartered companies and architects executing multi-city HPL, ACP, or louver facades, we coordinate pre-fabrication and technical supervision on request.",
+      },
+    ],
+  },
 ];
 
 export interface GuideSeoPage {

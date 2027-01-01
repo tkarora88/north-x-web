@@ -3,12 +3,20 @@
 export function getOrCreateSessionId(): string {
   if (typeof window === "undefined") return "ssr";
   const key = "northx_session_id";
-  let id = window.sessionStorage.getItem(key);
-  if (!id) {
-    id = `nx_${Math.random().toString(36).slice(2, 10)}_${Date.now().toString(36)}`;
-    window.sessionStorage.setItem(key, id);
+  try {
+    let id = window.sessionStorage.getItem(key);
+    if (!id) {
+      const randomPart =
+        typeof window.crypto?.randomUUID === "function"
+          ? window.crypto.randomUUID().slice(0, 12)
+          : Math.random().toString(36).slice(2, 10);
+      id = `nx_${randomPart}_${Date.now().toString(36)}`;
+      window.sessionStorage.setItem(key, id);
+    }
+    return id;
+  } catch {
+    return "anon";
   }
-  return id;
 }
 
 type GtagWindow = Window & {
@@ -32,7 +40,7 @@ export function trackConversionClick(channel: "call" | "whatsapp" | "quote") {
       keepalive: true,
       body: JSON.stringify({
         sessionId: getOrCreateSessionId(),
-        eventType: "pageview",
+        eventType: "cta_click",
         path: `${window.location.pathname}#cta_${channel}`,
       }),
     }).catch(() => {});
@@ -47,7 +55,8 @@ export async function trackEvent(
     | "locality_view"
     | "estimator_calc"
     | "lead_submitted"
-    | "chat_started",
+    | "chat_started"
+    | "cta_click",
   extra?: { locality?: string }
 ) {
   if (typeof window === "undefined") return;

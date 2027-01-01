@@ -47,6 +47,7 @@ export default function InquiryForm() {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [projectLocality, setProjectLocality] = useState("");
   const [projectDescription, setProjectDescription] = useState("");
+  const [honeypot, setHoneypot] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -72,6 +73,7 @@ export default function InquiryForm() {
           phoneNumber: phoneNumber.trim(),
           projectLocality: projectLocality.trim(),
           projectDescription: projectDescription.trim(),
+          website: honeypot,
         }),
       });
       const isJson = res.headers.get("content-type")?.includes("application/json");
@@ -139,6 +141,16 @@ export default function InquiryForm() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+              <input
+                type="text"
+                name="website"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-charcoal uppercase">
@@ -148,6 +160,7 @@ export default function InquiryForm() {
                     type="text"
                     required
                     minLength={2}
+                    maxLength={80}
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
                     placeholder="e.g., Rajesh Sharma"
@@ -162,6 +175,7 @@ export default function InquiryForm() {
                     type="tel"
                     inputMode="numeric"
                     autoComplete="tel"
+                    maxLength={16}
                     required
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
@@ -177,9 +191,10 @@ export default function InquiryForm() {
                     type="text"
                     required
                     minLength={2}
+                    maxLength={160}
                     value={projectLocality}
                     onChange={(e) => setProjectLocality(e.target.value)}
-                    placeholder="e.g., Model Town, Pitampura, Gurgaon"
+                    placeholder="e.g., Model Town, Noida, Gurgaon"
                     className="w-full rounded-lg border border-charcoal/20 px-3.5 py-3 text-sm focus:border-brass focus:outline-none"
                   />
                 </div>
@@ -315,6 +330,7 @@ export default function InquiryForm() {
                       </label>
                       <textarea
                         rows={2}
+                        maxLength={1000}
                         value={projectDescription}
                         onChange={(e) => setProjectDescription(e.target.value)}
                         placeholder="Brief scope (e.g., front elevation ACP/HPL, WPC louvers, modular kitchen, or full renovation)"

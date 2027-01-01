@@ -6,7 +6,9 @@ node_modules/
 out/
 
 # Local environment & runtime data
+.env
 .env*.local
+!.env.example
 .data/
 
 # Debug logs

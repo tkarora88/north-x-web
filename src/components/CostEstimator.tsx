@@ -5,70 +5,85 @@ import { ArrowRight, Calculator, CheckCircle2, MessageCircle } from "lucide-reac
 import {
   BRAND,
   buildWhatsAppLeadUrl,
+  ESTIMATOR_SIZE_OPTIONS,
   FinishTierKey,
-  PROPERTY_AREAS,
   PropertySizeKey,
   SCOPE_RATES_PER_SQFT,
   ScopeKey,
 } from "@/data/northx";
 import { trackConversionClick, trackEvent } from "@/lib/analyticsClient";
 
-const SIZES: PropertySizeKey[] = [
-  "Starter / Room",
-  "Kitchen / Facade",
-  "2BHK",
-  "3BHK",
-  "4BHK",
-  "Builder Floor",
-  "Villa",
-];
 const TIERS: FinishTierKey[] = ["Essential", "Premium", "Luxury"];
-const SCOPES: ScopeKey[] = ["Interior", "Exterior", "Full Turnkey"];
+const SCOPES: ScopeKey[] = ["Exterior", "Interior", "Full Turnkey"];
 
 function formatLakhs(amount: number): string {
   const lakhs = amount / 100000;
   return `₹${lakhs.toFixed(1)}L`;
 }
 
+function normalizeIndianMobile(input: string): string | null {
+  let digits = input.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) {
+    digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith("0")) {
+    digits = digits.slice(1);
+  }
+  return /^[6-9]\d{9}$/.test(digits) ? digits : null;
+}
+
 export default function CostEstimator() {
+  const [scope, setScope] = useState<ScopeKey>("Interior");
   const [size, setSize] = useState<PropertySizeKey>("Starter / Room");
   const [tier, setTier] = useState<FinishTierKey>("Essential");
-  const [scope, setScope] = useState<ScopeKey>("Interior");
 
   const [showBoqForm, setShowBoqForm] = useState(false);
   const [waPhone, setWaPhone] = useState("");
-  const [waSent, setWaSent] = useState(false);
+  const [waSavedUrl, setWaSavedUrl] = useState<string | null>(null);
   const [waError, setWaError] = useState("");
   const [waSending, setWaSending] = useState(false);
   const [clientName, setClientName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [locality, setLocality] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
 
-  const area = PROPERTY_AREAS[size].sqFt;
+  const sizeOptions = ESTIMATOR_SIZE_OPTIONS[scope];
+  const activeOption = sizeOptions.find((opt) => opt.key === size) ?? sizeOptions[0];
+  const area = activeOption.sqFt;
   const rate = SCOPE_RATES_PER_SQFT[scope][tier];
   const baseTotal = area * rate;
   const lowEstimate = Math.round(baseTotal * 0.92);
   const highEstimate = Math.round(baseTotal * 1.08);
 
+  const handleScopeChange = (nextScope: ScopeKey) => {
+    setScope(nextScope);
+    const nextOptions = ESTIMATOR_SIZE_OPTIONS[nextScope];
+    if (!nextOptions.some((opt) => opt.key === size)) {
+      setSize(nextOptions[0].key);
+    }
+    setWaSavedUrl(null);
+    trackEvent("estimator_calc");
+  };
+
   const handleSelectChange = (action: () => void) => {
     action();
+    setWaSavedUrl(null);
     trackEvent("estimator_calc");
   };
 
   async function handleQuickWhatsApp(e: React.FormEvent) {
     e.preventDefault();
     setWaError("");
-    const digits = waPhone.replace(/\D/g, "").slice(-10);
-    if (digits.length !== 10) {
-      setWaError("Please enter a valid 10-digit WhatsApp number.");
+    const digits = normalizeIndianMobile(waPhone);
+    if (!digits) {
+      setWaError("Please enter a valid 10-digit Indian mobile number.");
       return;
     }
     setWaSending(true);
     try {
-      await fetch("/api/submit-inquiry", {
+      const res = await fetch("/api/submit-inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -77,22 +92,25 @@ export default function CostEstimator() {
           phoneNumber: digits,
           projectLocality: "Delhi NCR",
           inquiryType: `${scope} (${tier} Tier)`,
-          propertySize: size,
+          propertySize: activeOption.key,
           budgetTier: `${formatLakhs(lowEstimate)} – ${formatLakhs(highEstimate)}`,
           timelineToStart: "Instant WhatsApp Estimate",
+          website: honeypot,
         }),
       });
+      const isJson = res.headers.get("content-type")?.includes("application/json");
+      const data = isJson ? await res.json() : {};
+      if (!res.ok) {
+        setWaError(data.error || "Could not save your request. Please call us directly.");
+        return;
+      }
+      const waMsg = `Hi Tarun ji (North-X), I checked the estimator for ${activeOption.buttonLabel} (${scope}, ${tier}: ${formatLakhs(lowEstimate)} – ${formatLakhs(highEstimate)}). My WhatsApp: +91 ${digits}. Please share a clear breakdown.`;
+      const url = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
+      setWaSavedUrl(url);
       trackConversionClick("whatsapp");
       trackEvent("lead_submitted", { locality: "Estimator WhatsApp" });
-      setWaSent(true);
-      const waMsg = `Hi Tarun ji (North-X), I checked the estimator for ${size} (${scope}, ${tier}: ${formatLakhs(lowEstimate)} – ${formatLakhs(highEstimate)}). My WhatsApp: +91 ${digits}. Please share a clear breakdown.`;
-      window.open(
-        `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(waMsg)}`,
-        "_blank",
-        "noopener,noreferrer"
-      );
     } catch {
-      setWaError("Could not log right now — please tap WhatsApp below.");
+      setWaError("Network error — please call or WhatsApp +91 70113 92986 directly.");
     } finally {
       setWaSending(false);
     }
@@ -101,6 +119,11 @@ export default function CostEstimator() {
   async function handleBoqSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    const digits = normalizeIndianMobile(phoneNumber);
+    if (!digits) {
+      setError("Please enter a valid 10-digit Indian mobile number.");
+      return;
+    }
     setSubmitting(true);
 
     try {
@@ -109,21 +132,23 @@ export default function CostEstimator() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           leadSource: "Calculator",
-          clientName,
-          phoneNumber,
-          projectLocality: locality,
+          clientName: clientName.trim(),
+          phoneNumber: digits,
+          projectLocality: locality.trim(),
           inquiryType: `${scope} (${tier} Tier)`,
-          propertySize: size,
+          propertySize: activeOption.key,
           budgetTier: `${formatLakhs(lowEstimate)} – ${formatLakhs(highEstimate)}`,
           timelineToStart: "Immediate BOQ Review",
+          website: honeypot,
         }),
       });
-      const data = await res.json();
+      const isJson = res.headers.get("content-type")?.includes("application/json");
+      const data = isJson ? await res.json() : {};
       if (!res.ok) {
         setError(data.error || "Please check your details.");
       } else {
         setSubmitted(true);
-        trackEvent("lead_submitted", { locality });
+        trackEvent("lead_submitted", { locality: locality.trim() });
       }
     } catch {
       setError("Network error. Please call or WhatsApp us directly.");
@@ -145,24 +170,24 @@ export default function CostEstimator() {
               Instant With-Material Ballpark Calculator
             </h2>
             <p className="mt-2 text-sm text-offwhite/70">
-              Select your property configuration, scope, and finish specification
-              to preview realistic Delhi NCR &amp; Gurgaon turnkey costs before
-              sharing your number.
+              Select your execution scope, property or facade size, and finish
+              specification to preview realistic Delhi NCR, Noida &amp; Gurgaon
+              with-material costs before sharing your number.
             </p>
 
             <div className="mt-8 space-y-6">
               <div>
                 <p className="mb-2.5 text-xs font-semibold tracking-wider text-offwhite/75 uppercase">
-                  1. Property Size
+                  1. Execution Scope
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  {SIZES.map((item) => (
+                <div className="grid grid-cols-3 gap-2.5">
+                  {SCOPES.map((item) => (
                     <button
                       key={item}
                       type="button"
-                      onClick={() => handleSelectChange(() => setSize(item))}
-                      className={`glass-btn rounded-full border px-4 py-2 text-xs font-medium ${
-                        size === item
+                      onClick={() => handleScopeChange(item)}
+                      className={`glass-btn rounded-full border px-3 py-2.5 text-xs font-medium ${
+                        scope === item
                           ? "border-[#F2D59B]/60 bg-brass/90 text-charcoal font-semibold"
                           : "border-white/25 bg-white/10 text-offwhite/90 hover:border-brass/70 hover:bg-white/20"
                       }`}
@@ -175,21 +200,21 @@ export default function CostEstimator() {
 
               <div>
                 <p className="mb-2.5 text-xs font-semibold tracking-wider text-offwhite/75 uppercase">
-                  2. Execution Scope
+                  {scope === "Exterior" ? "2. Facade / Elevation Area" : "2. Property Size"}
                 </p>
-                <div className="grid grid-cols-3 gap-2.5">
-                  {SCOPES.map((item) => (
+                <div className="flex flex-wrap gap-2">
+                  {sizeOptions.map((item) => (
                     <button
-                      key={item}
+                      key={item.key}
                       type="button"
-                      onClick={() => handleSelectChange(() => setScope(item))}
-                      className={`glass-btn rounded-full border px-3 py-2.5 text-xs font-medium ${
-                        scope === item
+                      onClick={() => handleSelectChange(() => setSize(item.key))}
+                      className={`glass-btn rounded-full border px-4 py-2 text-xs font-medium ${
+                        activeOption.key === item.key
                           ? "border-[#F2D59B]/60 bg-brass/90 text-charcoal font-semibold"
                           : "border-white/25 bg-white/10 text-offwhite/90 hover:border-brass/70 hover:bg-white/20"
                       }`}
                     >
-                      {item}
+                      {item.buttonLabel}
                     </button>
                   ))}
                 </div>
@@ -230,14 +255,13 @@ export default function CostEstimator() {
                 </span>
               </div>
               <p className="mt-2 text-xs tabular-nums text-offwhite/65">
-                Based on {PROPERTY_AREAS[size].label} · ₹
-                {rate.toLocaleString("en-IN")}/sq.ft. indicative {tier}{" "}
-                specification.
+                Based on {activeOption.label} · ₹{rate.toLocaleString("en-IN")}/sq.ft.
+                indicative {tier} specification.
               </p>
               <p className="mt-1.5 text-[11px] text-brass/90">
-                {lowEstimate < 200000
-                  ? "Small projects typically start from ₹2.0L incl. site setup & supervision."
-                  : "Projects start from ₹2L (avg. upgrades ₹2L – ₹5L). Select 2BHK–Villa for full homes."}
+                {scope === "Exterior"
+                  ? "Includes galvanized MS sub-frame, HPL/ACP/WPC louver cladding & installation. Final quote depends on site elevation area."
+                  : "Projects start from ₹2.0L (avg. upgrades ₹2L – ₹5L). Select 2BHK–Villa for full homes."}
               </p>
 
               <div className="mt-5 space-y-2 border-t border-offwhite/10 pt-4 text-xs text-offwhite/80">
@@ -263,7 +287,7 @@ export default function CostEstimator() {
                       phone: phoneNumber,
                       locality,
                       scope: `${scope} (${tier} Tier)`,
-                      size,
+                      size: activeOption.buttonLabel,
                       budget: `${formatLakhs(lowEstimate)} – ${formatLakhs(highEstimate)}`,
                     })}
                     target="_blank"
@@ -281,6 +305,16 @@ export default function CostEstimator() {
                     onSubmit={handleQuickWhatsApp}
                     className="rounded-xl border border-emerald-400/35 bg-emerald-950/35 p-3.5 space-y-2.5"
                   >
+                    <input
+                      type="text"
+                      name="website"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
                     <label
                       htmlFor="estimator-wa-phone"
                       className="block text-[11px] font-semibold tracking-wider text-emerald-300 uppercase"
@@ -293,11 +327,12 @@ export default function CostEstimator() {
                         type="tel"
                         inputMode="numeric"
                         autoComplete="tel"
+                        maxLength={16}
                         required
                         value={waPhone}
                         onChange={(e) => {
                           setWaPhone(e.target.value);
-                          if (waSent) setWaSent(false);
+                          if (waSavedUrl) setWaSavedUrl(null);
                         }}
                         placeholder="Your 10-digit WhatsApp No."
                         className="min-w-0 flex-1 rounded-full border border-white/25 bg-charcoal px-4 py-2.5 text-xs text-offwhite placeholder:text-offwhite/50 focus:border-emerald-400 focus:outline-none"
@@ -308,14 +343,25 @@ export default function CostEstimator() {
                         className="glass-btn inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-emerald-300/45 bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-60"
                       >
                         <MessageCircle className="h-3.5 w-3.5" />
-                        {waSending ? "Sending..." : "Send on WhatsApp"}
+                        {waSending ? "Saving..." : "Send on WhatsApp"}
                       </button>
                     </div>
                     {waError && <p className="text-[11px] text-red-300">{waError}</p>}
-                    {waSent && (
-                      <p className="text-[11px] text-emerald-200">
-                        Saved! Opening WhatsApp with your {formatLakhs(lowEstimate)} – {formatLakhs(highEstimate)} estimate.
-                      </p>
+                    {waSavedUrl && (
+                      <div className="space-y-2 pt-1">
+                        <p className="text-[11px] text-emerald-200">
+                          Saved! Tap below to open WhatsApp with your {formatLakhs(lowEstimate)} – {formatLakhs(highEstimate)} estimate.
+                        </p>
+                        <a
+                          href={waSavedUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="glass-btn inline-flex w-full items-center justify-center gap-2 rounded-full border border-emerald-300/60 bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          Open WhatsApp Breakdown
+                        </a>
+                      </div>
                     )}
                   </form>
                   <button
@@ -334,6 +380,17 @@ export default function CostEstimator() {
                 <form onSubmit={handleBoqSubmit} className="mt-6 space-y-3">
                   <input
                     type="text"
+                    name="website"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+                  <input
+                    type="text"
+                    maxLength={80}
                     required
                     placeholder="Your Full Name *"
                     value={clientName}
@@ -344,6 +401,7 @@ export default function CostEstimator() {
                     type="tel"
                     inputMode="numeric"
                     autoComplete="tel"
+                    maxLength={16}
                     required
                     placeholder="10-Digit Mobile Number *"
                     value={phoneNumber}
@@ -352,8 +410,9 @@ export default function CostEstimator() {
                   />
                   <input
                     type="text"
+                    maxLength={160}
                     required
-                    placeholder="Locality / City (e.g., Model Town, Gurgaon) *"
+                    placeholder="Locality / City (e.g., Model Town, Noida, Gurgaon) *"
                     value={locality}
                     onChange={(e) => setLocality(e.target.value)}
                     className="w-full rounded-lg border border-offwhite/20 bg-charcoal px-3.5 py-2.5 text-xs text-offwhite placeholder:text-offwhite/45 focus:border-brass focus:outline-none"

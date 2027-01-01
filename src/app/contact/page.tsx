@@ -7,7 +7,7 @@ import LocationFooter from "@/components/LocationFooter";
 import FloatingConcierge from "@/components/FloatingConcierge";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { BRAND } from "@/data/northx";
-import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, safeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact Us | North-X Exterior and Interior",
@@ -53,7 +53,7 @@ export default function ContactPage() {
     <main className="min-h-screen bg-offwhite text-charcoal">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <Navbar />
 

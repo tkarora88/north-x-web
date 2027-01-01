@@ -23,6 +23,10 @@ export interface BreadcrumbItem {
 /**
  * Builds schema.org BreadcrumbList JSON-LD for inner service, location, project, and guide pages.
  */
+export function safeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
   return {
     "@context": "https://schema.org",

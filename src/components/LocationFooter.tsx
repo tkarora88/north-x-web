@@ -148,6 +148,7 @@ export default function LocationFooter() {
               <li><Link href="/locations/punjabi-bagh" className="hover:text-brass">Punjabi Bagh</Link></li>
               <li><Link href="/locations/paschim-vihar" className="hover:text-brass">Paschim Vihar</Link></li>
               <li><Link href="/locations/gurgaon" className="hover:text-brass">Gurgaon (NCR)</Link></li>
+              <li><Link href="/locations/noida" className="hover:text-brass">Noida (NCR)</Link></li>
             </ul>
           </div>
 
