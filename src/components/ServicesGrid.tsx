@@ -18,7 +18,7 @@ export default function ServicesGrid() {
               Core Capabilities
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-charcoal sm:text-4xl">
-              Architecture, Facade &amp; Interior Execution Under One Roof
+              Front Elevation Facades, Turnkey Builds &amp; Interiors Under One Roof
             </h2>
           </div>
           <a

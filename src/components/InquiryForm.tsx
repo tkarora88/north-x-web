@@ -6,21 +6,21 @@ import { buildWhatsAppLeadUrl } from "@/data/northx";
 import { trackConversionClick, trackEvent } from "@/lib/analyticsClient";
 
 const INQUIRY_TYPES = [
-  "Interior Design",
-  "Exterior Facade",
+  "Exterior Front Elevation & Facade",
   "With-Material Turnkey Construction",
+  "Interior Design",
 ];
 const SERVICE_OPTIONS = [
+  "HPL Sheet Installation",
+  "ACP Sheet Installation",
+  "WPC / Aluminium / Charcoal Louvers",
+  "Exterior Elevation & Cladding",
   "Complete Home Interior",
   "Modular Kitchen & Wardrobe",
   "False Ceiling / PVC / 2x2 Tiles",
   "SPC & Wooden Flooring",
   "HDHMR / Plywood / Fluted / UV Marble",
   "Interior Renovation / Small Upgrade",
-  "ACP Sheet Installation",
-  "HPL Sheet Installation",
-  "WPC / Aluminium / Charcoal Louvers",
-  "Exterior Elevation & Cladding",
   "Material Supply / BOQ / Turnkey",
 ];
 const PROPERTY_SIZES = ["Starter / Room", "2BHK", "3BHK", "4BHK", "Builder Floor", "Villa"];
@@ -37,8 +37,8 @@ const TIMELINES = ["Immediate (Within 15 Days)", "Within 30 Days", "1–3 Months
 export default function InquiryForm() {
   const [showOptions, setShowOptions] = useState(false);
 
-  const [inquiryType, setInquiryType] = useState(INQUIRY_TYPES[2]);
-  const [serviceRequired, setServiceRequired] = useState(SERVICE_OPTIONS[0]);
+  const [inquiryType, setInquiryType] = useState(INQUIRY_TYPES[0]);
+  const [serviceRequired, setServiceRequired] = useState(SERVICE_OPTIONS[3]);
   const [propertySize, setPropertySize] = useState(PROPERTY_SIZES[0]);
   const [budgetTier, setBudgetTier] = useState(BUDGET_TIERS[0]);
   const [timelineToStart, setTimelineToStart] = useState(TIMELINES[1]);

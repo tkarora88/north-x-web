@@ -21,12 +21,12 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Interior & Front Elevation Designer North Delhi | North-X",
+  title: "Front Elevation & Interior Contractor North Delhi | North-X",
   icons: {
     icon: "/images/logo.png",
   },
   description:
-    "Best interior designer & front elevation contractor in Delhi, North Delhi & Model Town. Turnkey interiors, HPL/ACP sheets & WPC louvers.",
+    "Best front elevation contractor & interior designer in North Delhi, Model Town, Noida & Gurgaon. HPL/ACP cladding, WPC louvers & turnkey interiors.",
   alternates: {
     canonical: "/",
   },
@@ -52,9 +52,9 @@ export const metadata: Metadata = {
     "Glass Railing Contractor Delhi",
   ],
   openGraph: {
-    title: "Interior & Front Elevation Designer North Delhi | North-X",
+    title: "Front Elevation & Interior Contractor North Delhi | North-X",
     description:
-      "Best interior designer & front elevation contractor in Delhi, North Delhi & Model Town — turnkey interiors & HPL/ACP facades by North-X.",
+      "Best front elevation contractor & interior designer in North Delhi, Model Town, Noida & Gurgaon — HPL/ACP cladding, WPC louvers & turnkey interiors.",
     url: SITE_URL,
     siteName: "North-X Exterior and Interior",
     type: "website",
@@ -64,15 +64,15 @@ export const metadata: Metadata = {
         url: "/images/gbp-villa-hpl-facade.jpg",
         width: 1200,
         height: 630,
-        alt: "North-X Exterior and Interior Turnkey Project in Model Town, North Delhi",
+        alt: "North-X Exterior and Interior Front Elevation Project in North Delhi",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Interior & Front Elevation Designer North Delhi | North-X",
+    title: "Front Elevation & Interior Contractor North Delhi | North-X",
     description:
-      "Best interior designer & front elevation contractor in Delhi, North Delhi & Model Town — turnkey interiors & HPL/ACP/WPC elevations by North-X.",
+      "Best front elevation contractor & interior designer in North Delhi, Model Town, Noida & Gurgaon — HPL/ACP/WPC elevations & turnkey interiors.",
     images: ["/images/gbp-villa-hpl-facade.jpg"],
   },
 };
@@ -153,11 +153,11 @@ export default function RootLayout({
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "North-X Interior, Exterior & Turnkey Services",
+      name: "North-X Exterior Front Elevation, Turnkey & Interior Services",
       itemListElement: [
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Turnkey Home Interiors (With Material)" } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Exterior Front Elevation Design & Cladding (ACP, HPL, WPC & Aluminium Louvers)" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Full With-Material Residential Construction & Renovation" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Full With-Material Turnkey Construction & Renovation" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Turnkey Home Interiors (With Material)" } },
       ],
     },
   };

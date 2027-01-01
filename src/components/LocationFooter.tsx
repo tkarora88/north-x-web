@@ -119,16 +119,16 @@ export default function LocationFooter() {
               Services
             </p>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
-              <li><Link href="/#services" className="hover:text-brass">All Services</Link></li>
-              <li><Link href="/services/builder-floor-interior-package" className="hover:text-brass">Builder Floor Package</Link></li>
-              <li><Link href="/services/modular-kitchen-wardrobe" className="hover:text-brass">Modular Kitchens</Link></li>
-              <li><Link href="/services/acp-sheet-installation" className="hover:text-brass">ACP Cladding</Link></li>
               <li><Link href="/services/hpl-sheet-installation" className="hover:text-brass">HPL Sheet Cladding</Link></li>
+              <li><Link href="/services/acp-sheet-installation" className="hover:text-brass">ACP Cladding</Link></li>
               <li><Link href="/services/wpc-exterior-louvers" className="hover:text-brass">WPC Louvers</Link></li>
               <li><Link href="/services/aluminium-charcoal-louvers" className="hover:text-brass">Aluminium Louvers</Link></li>
+              <li><Link href="/services/builder-floor-interior-package" className="hover:text-brass">Builder Floor Package</Link></li>
+              <li><Link href="/services/modular-kitchen-wardrobe" className="hover:text-brass">Modular Kitchens</Link></li>
               <li><Link href="/services/false-ceiling-solutions" className="hover:text-brass">False Ceilings &amp; PVC</Link></li>
               <li><Link href="/services/spc-wooden-flooring" className="hover:text-brass">SPC &amp; Flooring</Link></li>
               <li><Link href="/services/interior-renovation" className="hover:text-brass">Interior Renovation</Link></li>
+              <li><Link href="/#services" className="hover:text-brass">All Services</Link></li>
             </ul>
           </div>
 

@@ -32,8 +32,8 @@ function normalizeIndianMobile(input: string): string | null {
 }
 
 export default function CostEstimator() {
-  const [scope, setScope] = useState<ScopeKey>("Interior");
-  const [size, setSize] = useState<PropertySizeKey>("Starter / Room");
+  const [scope, setScope] = useState<ScopeKey>("Exterior");
+  const [size, setSize] = useState<PropertySizeKey>("Small Facade");
   const [tier, setTier] = useState<FinishTierKey>("Essential");
 
   const [showBoqForm, setShowBoqForm] = useState(false);

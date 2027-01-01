@@ -46,10 +46,10 @@ export default function CompanyProfile() {
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-charcoal/75 sm:text-base">
               Log sirf company se nahi, bharosemand aadmi se kaam karwate hain.
-              North-X Exterior and Interior mein small ₹2L–₹5L upgrades se lekar
-              complete builder floors &amp; front elevations tak — aapki seedhi
-              baat Founder <strong>Tarun Kumar</strong> aur unki apni site team
-              se hoti hai.
+              North-X Exterior and Interior mein weather-sealed front elevations
+              (HPL, ACP, WPC louvers) aur ₹2L–₹5L upgrades se lekar complete
+              builder floors tak — aapki seedhi baat Founder{" "}
+              <strong>Tarun Kumar</strong> aur unki apni site team se hoti hai.
             </p>
 
             {/* Founder Personal Trust Card */}

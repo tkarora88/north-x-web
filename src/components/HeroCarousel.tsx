@@ -61,7 +61,7 @@ export default function HeroCarousel() {
               <h1 className="font-serif text-4xl font-bold leading-[1.06] tracking-tight text-white [text-shadow:0_2px_0_rgba(20,20,22,0.92),0_10px_24px_rgba(0,0,0,0.6)] sm:text-5xl lg:text-[3.5rem]">
                 Best{" "}
                 <span className="bg-gradient-to-b from-[#FFF1CC] via-[#DFB96E] to-[#B88F40] bg-clip-text italic text-transparent pr-1 [text-shadow:none] [filter:drop-shadow(0_2px_0_#5C4214)_drop-shadow(0_8px_16px_rgba(0,0,0,0.55))]">
-                  Interior Designer &amp; Front Elevation
+                  Front Elevation &amp; Interior
                 </span>{" "}
                 Contractor in{" "}
                 <span className="underline decoration-brass/80 decoration-2 underline-offset-8">
@@ -70,9 +70,10 @@ export default function HeroCarousel() {
               </h1>
 
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/95 [text-shadow:0_2px_12px_rgba(0,0,0,0.65)] sm:text-base">
-                Single-contract builder floors, luxury homes, and HPL/ACP/WPC
-                facades across Model Town, Civil Lines, Pitampura, Hudson Lane,
-                Pushpanjali Enclave, Ashok Vihar, West Delhi &amp; Gurgaon.
+                Weather-sealed HPL, 4mm PVDF ACP, WPC &amp; aluminium louver
+                front elevations, toughened glass railings, and turnkey
+                interiors across Model Town, Civil Lines, Pitampura, Hudson
+                Lane, Ashok Vihar, West Delhi, Noida &amp; Gurgaon.
               </p>
 
               <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-offwhite/90">
@@ -83,7 +84,7 @@ export default function HeroCarousel() {
                 <span className="text-white/40">·</span>
                 <span>89+ Handovers Since 2008</span>
                 <span className="text-white/40">·</span>
-                <span>10-Yr BWP Modular Warranty</span>
+                <span>Weather-Sealed Facade Experts</span>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-3.5">

@@ -202,27 +202,27 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
 
 export const CORE_SERVICES = [
   {
-    id: "turnkey",
-    tag: "With-Material Execution",
-    title: "Turnkey Home Construction",
+    id: "exterior",
+    tag: "Signature Elevations",
+    title: "Exterior Front Elevation & Facade Cladding",
     description:
-      "Single-contract accountability from structural civil work and MEP to final handover—backed by locked BOQ rates and milestone billing.",
+      "Weather-engineered Delhi NCR facades combining HPL & 4mm PVDF ACP cladding, WPC/aluminium louvers, and toughened glass railings.",
     deliverables: [
-      "Architectural & 3D working drawings",
-      "Civil, waterproofing, plumbing & electrical",
-      "Dedicated site engineer & daily progress logs",
+      "Fundermax HPL, ACP cassette & louver framing",
+      "12mm toughened spider & spigot glass railings",
+      "IP65 architectural facade illumination",
     ],
   },
   {
-    id: "exterior",
-    tag: "Signature Elevations",
-    title: "Exterior Facade Design & Execution",
+    id: "turnkey",
+    tag: "With-Material Execution",
+    title: "Turnkey Facade & Home Construction",
     description:
-      "Weather-engineered North Delhi facades combining charcoal aluminum louvers, HPL/stone cladding, and toughened roof glass railings.",
+      "Single-contract accountability from structural civil work and exterior elevations to MEP and handover—backed by locked BOQ rates.",
     deliverables: [
-      "CNC aluminum louver & ACP/HPL framing",
-      "12mm toughened spider & spigot glass railings",
-      "IP65 architectural facade illumination",
+      "Elevation 3D & architectural working drawings",
+      "MS sub-frame, waterproofing, civil & electrical",
+      "Dedicated site engineer & daily progress logs",
     ],
   },
   {
